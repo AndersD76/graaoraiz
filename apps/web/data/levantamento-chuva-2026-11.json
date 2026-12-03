@@ -1,0 +1,639 @@
+{
+ "titulo": "Chuva acumulada em novembro de 2026 nos municípios produtores de grãos",
+ "periodo": {
+  "inicio": "2026-11-01",
+  "fim": "2026-11-30"
+ },
+ "gerado_em": "2026-12-03",
+ "fonte": "Open-Meteo (estimativa de modelos meteorológicos, CC BY 4.0), no centro de cada município",
+ "universo": "Municípios com área de grãos na Produção Agrícola Municipal (IBGE)",
+ "municipios": 2999,
+ "brasil": {
+  "media_mm": 153.7,
+  "mediana_mm": 164,
+  "dias_chuva_media": 18.3
+ },
+ "estados": [
+  {
+   "uf": "DF",
+   "municipios": 1,
+   "media_mm": 296,
+   "mediana_mm": 296,
+   "dias_chuva_media": 26,
+   "maior": {
+    "codigo": "5300108",
+    "nome": "Brasília",
+    "uf": "DF",
+    "caminho": null,
+    "mm": 296,
+    "dias": 26
+   },
+   "menor": {
+    "codigo": "5300108",
+    "nome": "Brasília",
+    "uf": "DF",
+    "caminho": null,
+    "mm": 296,
+    "dias": 26
+   }
+  },
+  {
+   "uf": "SC",
+   "municipios": 200,
+   "media_mm": 258.9,
+   "mediana_mm": 253.3,
+   "dias_chuva_media": 23.4,
+   "maior": {
+    "codigo": "4202537",
+    "nome": "Bom Jesus",
+    "uf": "SC",
+    "caminho": null,
+    "mm": 374.6,
+    "dias": 24
+   },
+   "menor": {
+    "codigo": "4207007",
+    "nome": "Içara",
+    "uf": "SC",
+    "caminho": null,
+    "mm": 172.7,
+    "dias": 19
+   }
+  },
+  {
+   "uf": "RJ",
+   "municipios": 1,
+   "media_mm": 214.4,
+   "mediana_mm": 214.4,
+   "dias_chuva_media": 27,
+   "maior": {
+    "codigo": "3302403",
+    "nome": "Macaé",
+    "uf": "RJ",
+    "caminho": null,
+    "mm": 214.4,
+    "dias": 27
+   },
+   "menor": {
+    "codigo": "3302403",
+    "nome": "Macaé",
+    "uf": "RJ",
+    "caminho": null,
+    "mm": 214.4,
+    "dias": 27
+   }
+  },
+  {
+   "uf": "ES",
+   "municipios": 6,
+   "media_mm": 205.6,
+   "mediana_mm": 226.7,
+   "dias_chuva_media": 25.5,
+   "maior": {
+    "codigo": "3204559",
+    "nome": "Santa Maria de Jetibá",
+    "uf": "ES",
+    "caminho": null,
+    "mm": 250.4,
+    "dias": 27
+   },
+   "menor": {
+    "codigo": "3203601",
+    "nome": "Mucurici",
+    "uf": "ES",
+    "caminho": null,
+    "mm": 142.5,
+    "dias": 20
+   }
+  },
+  {
+   "uf": "PR",
+   "municipios": 357,
+   "media_mm": 205.3,
+   "mediana_mm": 195.1,
+   "dias_chuva_media": 22.8,
+   "maior": {
+    "codigo": "4103222",
+    "nome": "Bom Sucesso do Sul",
+    "uf": "PR",
+    "caminho": "/hora-de-pulverizar/pr/bom-sucesso-do-sul",
+    "mm": 346.2,
+    "dias": 22
+   },
+   "menor": {
+    "codigo": "4127809",
+    "nome": "Tomazina",
+    "uf": "PR",
+    "caminho": "/hora-de-pulverizar/pr/tomazina",
+    "mm": 115,
+    "dias": 18
+   }
+  },
+  {
+   "uf": "GO",
+   "municipios": 205,
+   "media_mm": 201.7,
+   "mediana_mm": 192.8,
+   "dias_chuva_media": 25,
+   "maior": {
+    "codigo": "5208152",
+    "nome": "Gameleira de Goiás",
+    "uf": "GO",
+    "caminho": "/hora-de-pulverizar/go/gameleira-de-goias",
+    "mm": 321.5,
+    "dias": 26
+   },
+   "menor": {
+    "codigo": "5209150",
+    "nome": "Gouvelândia",
+    "uf": "GO",
+    "caminho": "/hora-de-pulverizar/go/gouvelandia",
+    "mm": 101.3,
+    "dias": 18
+   }
+  },
+  {
+   "uf": "MG",
+   "municipios": 288,
+   "media_mm": 193.4,
+   "mediana_mm": 192,
+   "dias_chuva_media": 23.7,
+   "maior": {
+    "codigo": "3143401",
+    "nome": "Monte Sião",
+    "uf": "MG",
+    "caminho": null,
+    "mm": 290.3,
+    "dias": 27
+   },
+   "menor": {
+    "codigo": "3131406",
+    "nome": "Ipiaçu",
+    "uf": "MG",
+    "caminho": "/hora-de-pulverizar/mg/ipiacu",
+    "mm": 109.5,
+    "dias": 19
+   }
+  },
+  {
+   "uf": "RS",
+   "municipios": 412,
+   "media_mm": 184.3,
+   "mediana_mm": 202.9,
+   "dias_chuva_media": 16.3,
+   "maior": {
+    "codigo": "4318606",
+    "nome": "São José do Ouro",
+    "uf": "RS",
+    "caminho": "/hora-de-pulverizar/rs/sao-jose-do-ouro",
+    "mm": 290.3,
+    "dias": 19
+   },
+   "menor": {
+    "codigo": "4304358",
+    "nome": "Candiota",
+    "uf": "RS",
+    "caminho": "/hora-de-pulverizar/rs/candiota",
+    "mm": 20.2,
+    "dias": 7
+   }
+  },
+  {
+   "uf": "AC",
+   "municipios": 16,
+   "media_mm": 174.6,
+   "mediana_mm": 170.5,
+   "dias_chuva_media": 21.4,
+   "maior": {
+    "codigo": "1200179",
+    "nome": "Capixaba",
+    "uf": "AC",
+    "caminho": null,
+    "mm": 217.6,
+    "dias": 22
+   },
+   "menor": {
+    "codigo": "1200252",
+    "nome": "Epitaciolândia",
+    "uf": "AC",
+    "caminho": null,
+    "mm": 141.6,
+    "dias": 21
+   }
+  },
+  {
+   "uf": "MS",
+   "municipios": 77,
+   "media_mm": 170.5,
+   "mediana_mm": 170.4,
+   "dias_chuva_media": 21.2,
+   "maior": {
+    "codigo": "5005004",
+    "nome": "Jardim",
+    "uf": "MS",
+    "caminho": "/hora-de-pulverizar/ms/jardim",
+    "mm": 251.2,
+    "dias": 19
+   },
+   "menor": {
+    "codigo": "5000807",
+    "nome": "Anaurilândia",
+    "uf": "MS",
+    "caminho": "/hora-de-pulverizar/ms/anaurilandia",
+    "mm": 112.5,
+    "dias": 21
+   }
+  },
+  {
+   "uf": "SP",
+   "municipios": 286,
+   "media_mm": 169.5,
+   "mediana_mm": 164.8,
+   "dias_chuva_media": 21.7,
+   "maior": {
+    "codigo": "3554805",
+    "nome": "Tremembé",
+    "uf": "SP",
+    "caminho": null,
+    "mm": 309.5,
+    "dias": 25
+   },
+   "menor": {
+    "codigo": "3502804",
+    "nome": "Araçatuba",
+    "uf": "SP",
+    "caminho": null,
+    "mm": 105.3,
+    "dias": 22
+   }
+  },
+  {
+   "uf": "AM",
+   "municipios": 5,
+   "media_mm": 156.5,
+   "mediana_mm": 160.9,
+   "dias_chuva_media": 22.2,
+   "maior": {
+    "codigo": "1301704",
+    "nome": "Humaitá",
+    "uf": "AM",
+    "caminho": null,
+    "mm": 199.8,
+    "dias": 23
+   },
+   "menor": {
+    "codigo": "1300144",
+    "nome": "Apuí",
+    "uf": "AM",
+    "caminho": null,
+    "mm": 128.5,
+    "dias": 20
+   }
+  },
+  {
+   "uf": "MT",
+   "municipios": 125,
+   "media_mm": 154.5,
+   "mediana_mm": 147.7,
+   "dias_chuva_media": 21,
+   "maior": {
+    "codigo": "5103056",
+    "nome": "Cláudia",
+    "uf": "MT",
+    "caminho": "/hora-de-pulverizar/mt/claudia",
+    "mm": 344.8,
+    "dias": 19
+   },
+   "menor": {
+    "codigo": "5106182",
+    "nome": "Nova Lacerda",
+    "uf": "MT",
+    "caminho": "/hora-de-pulverizar/mt/nova-lacerda",
+    "mm": 58.7,
+    "dias": 17
+   }
+  },
+  {
+   "uf": "TO",
+   "municipios": 99,
+   "media_mm": 144.3,
+   "mediana_mm": 136.2,
+   "dias_chuva_media": 21.9,
+   "maior": {
+    "codigo": "1716208",
+    "nome": "Paranã",
+    "uf": "TO",
+    "caminho": null,
+    "mm": 328.4,
+    "dias": 22
+   },
+   "menor": {
+    "codigo": "1718881",
+    "nome": "Santa Maria do Tocantins",
+    "uf": "TO",
+    "caminho": "/hora-de-pulverizar/to/santa-maria-do-tocantins",
+    "mm": 88.5,
+    "dias": 22
+   }
+  },
+  {
+   "uf": "RO",
+   "municipios": 44,
+   "media_mm": 120.2,
+   "mediana_mm": 120.1,
+   "dias_chuva_media": 20.7,
+   "maior": {
+    "codigo": "1100205",
+    "nome": "Porto Velho",
+    "uf": "RO",
+    "caminho": "/hora-de-pulverizar/ro/porto-velho",
+    "mm": 202.1,
+    "dias": 24
+   },
+   "menor": {
+    "codigo": "1100072",
+    "nome": "Corumbiara",
+    "uf": "RO",
+    "caminho": "/hora-de-pulverizar/ro/corumbiara",
+    "mm": 70.3,
+    "dias": 16
+   }
+  },
+  {
+   "uf": "PA",
+   "municipios": 61,
+   "media_mm": 110.6,
+   "mediana_mm": 95.8,
+   "dias_chuva_media": 19.1,
+   "maior": {
+    "codigo": "1507458",
+    "nome": "São Geraldo do Araguaia",
+    "uf": "PA",
+    "caminho": null,
+    "mm": 316.5,
+    "dias": 28
+   },
+   "menor": {
+    "codigo": "1504802",
+    "nome": "Monte Alegre",
+    "uf": "PA",
+    "caminho": null,
+    "mm": 16.7,
+    "dias": 5
+   }
+  },
+  {
+   "uf": "BA",
+   "municipios": 171,
+   "media_mm": 109.8,
+   "mediana_mm": 104.8,
+   "dias_chuva_media": 11.9,
+   "maior": {
+    "codigo": "2921807",
+    "nome": "Mortugaba",
+    "uf": "BA",
+    "caminho": null,
+    "mm": 215,
+    "dias": 16
+   },
+   "menor": {
+    "codigo": "2911402",
+    "nome": "Glória",
+    "uf": "BA",
+    "caminho": null,
+    "mm": 18.5,
+    "dias": 5
+   }
+  },
+  {
+   "uf": "MA",
+   "municipios": 101,
+   "media_mm": 90.3,
+   "mediana_mm": 86.4,
+   "dias_chuva_media": 16,
+   "maior": {
+    "codigo": "2111052",
+    "nome": "São João do Paraíso",
+    "uf": "MA",
+    "caminho": null,
+    "mm": 202.7,
+    "dias": 24
+   },
+   "menor": {
+    "codigo": "2102200",
+    "nome": "Buriti",
+    "uf": "MA",
+    "caminho": "/hora-de-pulverizar/ma/buriti",
+    "mm": 12.2,
+    "dias": 3
+   }
+  },
+  {
+   "uf": "RR",
+   "municipios": 9,
+   "media_mm": 63.7,
+   "mediana_mm": 77,
+   "dias_chuva_media": 14.3,
+   "maior": {
+    "codigo": "1400027",
+    "nome": "Amajari",
+    "uf": "RR",
+    "caminho": null,
+    "mm": 93.3,
+    "dias": 15
+   },
+   "menor": {
+    "codigo": "1400407",
+    "nome": "Normandia",
+    "uf": "RR",
+    "caminho": null,
+    "mm": 24.8,
+    "dias": 10
+   }
+  },
+  {
+   "uf": "PI",
+   "municipios": 150,
+   "media_mm": 61.3,
+   "mediana_mm": 49,
+   "dias_chuva_media": 9.8,
+   "maior": {
+    "codigo": "2203230",
+    "nome": "Currais",
+    "uf": "PI",
+    "caminho": "/hora-de-pulverizar/pi/currais",
+    "mm": 184.6,
+    "dias": 20
+   },
+   "menor": {
+    "codigo": "2205508",
+    "nome": "José de Freitas",
+    "uf": "PI",
+    "caminho": null,
+    "mm": 8.1,
+    "dias": 3
+   }
+  },
+  {
+   "uf": "SE",
+   "municipios": 31,
+   "media_mm": 54,
+   "mediana_mm": 51.5,
+   "dias_chuva_media": 8.9,
+   "maior": {
+    "codigo": "2807402",
+    "nome": "Tobias Barreto",
+    "uf": "SE",
+    "caminho": null,
+    "mm": 79.3,
+    "dias": 10
+   },
+   "menor": {
+    "codigo": "2805406",
+    "nome": "Poço Redondo",
+    "uf": "SE",
+    "caminho": null,
+    "mm": 27.2,
+    "dias": 6
+   }
+  },
+  {
+   "uf": "PE",
+   "municipios": 79,
+   "media_mm": 34.1,
+   "mediana_mm": 30.1,
+   "dias_chuva_media": 6.6,
+   "maior": {
+    "codigo": "2610400",
+    "nome": "Parnamirim",
+    "uf": "PE",
+    "caminho": null,
+    "mm": 83.9,
+    "dias": 5
+   },
+   "menor": {
+    "codigo": "2613602",
+    "nome": "São José do Egito",
+    "uf": "PE",
+    "caminho": null,
+    "mm": 9.5,
+    "dias": 3
+   }
+  },
+  {
+   "uf": "CE",
+   "municipios": 159,
+   "media_mm": 33.2,
+   "mediana_mm": 26.4,
+   "dias_chuva_media": 7.3,
+   "maior": {
+    "codigo": "2308302",
+    "nome": "Milagres",
+    "uf": "CE",
+    "caminho": null,
+    "mm": 115.6,
+    "dias": 9
+   },
+   "menor": {
+    "codigo": "2300705",
+    "nome": "Alto Santo",
+    "uf": "CE",
+    "caminho": null,
+    "mm": 6.3,
+    "dias": 1
+   }
+  },
+  {
+   "uf": "AL",
+   "municipios": 32,
+   "media_mm": 33,
+   "mediana_mm": 27.6,
+   "dias_chuva_media": 6.9,
+   "maior": {
+    "codigo": "2704401",
+    "nome": "Major Isidoro",
+    "uf": "AL",
+    "caminho": null,
+    "mm": 63.9,
+    "dias": 6
+   },
+   "menor": {
+    "codigo": "2706422",
+    "nome": "Pariconha",
+    "uf": "AL",
+    "caminho": null,
+    "mm": 16,
+    "dias": 5
+   }
+  },
+  {
+   "uf": "AP",
+   "municipios": 3,
+   "media_mm": 26.7,
+   "mediana_mm": 24.9,
+   "dias_chuva_media": 9,
+   "maior": {
+    "codigo": "1600238",
+    "nome": "Ferreira Gomes",
+    "uf": "AP",
+    "caminho": null,
+    "mm": 31.5,
+    "dias": 11
+   },
+   "menor": {
+    "codigo": "1600303",
+    "nome": "Macapá",
+    "uf": "AP",
+    "caminho": null,
+    "mm": 23.8,
+    "dias": 8
+   }
+  },
+  {
+   "uf": "PB",
+   "municipios": 52,
+   "media_mm": 25.9,
+   "mediana_mm": 23.2,
+   "dias_chuva_media": 7.2,
+   "maior": {
+    "codigo": "2513307",
+    "nome": "Santa Helena",
+    "uf": "PB",
+    "caminho": null,
+    "mm": 52.3,
+    "dias": 5
+   },
+   "menor": {
+    "codigo": "2516904",
+    "nome": "Uiraúna",
+    "uf": "PB",
+    "caminho": null,
+    "mm": 6.9,
+    "dias": 3
+   }
+  },
+  {
+   "uf": "RN",
+   "municipios": 29,
+   "media_mm": 21.1,
+   "mediana_mm": 21.3,
+   "dias_chuva_media": 7.2,
+   "maior": {
+    "codigo": "2408003",
+    "nome": "Mossoró",
+    "uf": "RN",
+    "caminho": null,
+    "mm": 44.3,
+    "dias": 18
+   },
+   "menor": {
+    "codigo": "2413607",
+    "nome": "Severiano Melo",
+    "uf": "RN",
+    "caminho": null,
+    "mm": 8.3,
+    "dias": 3
+   }
+  }
+ ]
+}

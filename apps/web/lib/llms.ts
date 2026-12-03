@@ -28,6 +28,7 @@ export function llmsIndice(anuncios: AnuncioPublico[], extras: ExtrasLlms = { uf
       ? [`- [Hora de pulverizar por município](${SITE_URL}/hora-de-pulverizar): janelas de pulverização de hoje e da semana, hora a hora (delta T, vento na barra, umidade e chuva), para ${municipios} municípios produtores de grãos, com a área plantada do IBGE.`]
       : []),
     `- [Calculadora de delta T](${SITE_URL}/ferramentas/delta-t): delta T pela temperatura e umidade, com tabela pronta e a faixa boa para aplicar.`,
+    `- [Chuva em novembro de 2026 nos municípios de grãos](${SITE_URL}/dados/chuva-novembro-2026): levantamento próprio da chuva acumulada estimada (Open-Meteo) por estado, com média, mediana e dias de chuva, pronto para citar.`,
     ...(extras.termos.length ? [`- [Glossário agrícola](${SITE_URL}/glossario): ${extras.termos.length} termos de clima, aplicação, regras ambientais e máquinas, com fonte oficial.`] : []),
     `- [Metodologia](${SITE_URL}/metodologia): critérios, fórmulas (FAO-56, Stull 2011) e fontes dos cálculos.`,
     `- [Baixar o app](${SITE_URL}/baixar): como instalar o Grão Raiz.`,

@@ -66,6 +66,14 @@ async function Conteudo({ params }: Props) {
         </div>
       ) : null}
 
+      {t.cluster === 'chuva' ? (
+        <p className="mt-4">
+          <Link href="/dados/chuva-novembro-2026" className="font-semibold text-marca underline-offset-2 hover:underline">
+            Levantamento: quanto choveu em novembro de 2026 nos municípios de grãos, por estado →
+          </Link>
+        </p>
+      ) : null}
+
       <div className="mt-8 space-y-4 leading-relaxed">
         {t.explicacao.split(/\n{2,}/).map((p) => (
           <p key={p.slice(0, 40)}>{p}</p>

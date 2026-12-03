@@ -162,7 +162,7 @@ ${tarefas}
 
 <section id="google">
 <h2>Google: buscas na posição 4–20 (28 dias)</h2>
-<p class="nota">${n.format(g.totais.impressoes)} aparições e ${n.format(g.totais.cliques)} cliques no período${g.totais.atualizado ? `; retrato de ${dataHora.format(new Date(g.totais.atualizado))}` : ''}. Estas são as que mais rendem clique com título e resposta melhores.</p>
+<p class="nota">${n.format(g.totais.impressoes)} aparições e ${n.format(g.totais.cliques)} ${g.totais.cliques === 1 ? "clique" : "cliques"} no período${g.totais.atualizado ? `; retrato de ${dataHora.format(new Date(g.totais.atualizado))}` : ''}. Estas são as que mais rendem clique com título e resposta melhores.</p>
 <div class="tabela">${oportunidades}</div>
 </section>
 

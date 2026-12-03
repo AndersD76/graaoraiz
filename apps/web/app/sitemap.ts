@@ -8,6 +8,7 @@ const PAGINAS: { caminho: string; atualizacao: string; prioridade: number }[] = 
   { caminho: '/', atualizacao: '2026-11-05', prioridade: 1 },
   { caminho: '/ferramentas', atualizacao: '2026-11-18', prioridade: 0.6 },
   { caminho: '/ferramentas/delta-t', atualizacao: '2026-11-18', prioridade: 0.8 },
+  { caminho: '/dados/chuva-novembro-2026', atualizacao: '2026-12-03', prioridade: 0.7 },
   { caminho: '/metodologia', atualizacao: '2026-11-18', prioridade: 0.4 },
   { caminho: '/sobre', atualizacao: '2026-11-18', prioridade: 0.3 },
   { caminho: '/baixar', atualizacao: '2026-11-18', prioridade: 0.5 },
