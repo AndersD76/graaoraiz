@@ -140,10 +140,10 @@ export default function LevantamentoChuva() {
                 <th scope="row" className="py-2 pr-3 font-semibold">
                   {nomeUf(e.uf)}
                 </th>
-                <td className="py-2 pr-3 text-right tabular-nums">{int.format(e.municipios)}</td>
-                <td className="py-2 pr-3 text-right tabular-nums">{mm.format(e.media_mm)} mm</td>
-                <td className="py-2 pr-3 text-right tabular-nums">{mm.format(e.mediana_mm)} mm</td>
-                <td className="py-2 pr-3 text-right tabular-nums">{um.format(e.dias_chuva_media)}</td>
+                <td className="whitespace-nowrap py-2 pr-3 text-right tabular-nums">{int.format(e.municipios)}</td>
+                <td className="whitespace-nowrap py-2 pr-3 text-right tabular-nums">{mm.format(e.media_mm)} mm</td>
+                <td className="whitespace-nowrap py-2 pr-3 text-right tabular-nums">{mm.format(e.mediana_mm)} mm</td>
+                <td className="whitespace-nowrap py-2 pr-3 text-right tabular-nums">{um.format(e.dias_chuva_media)}</td>
                 <td className="py-2 pr-3">
                   <Municipio m={e.maior} />
                 </td>
