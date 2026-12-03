@@ -62,6 +62,9 @@ export interface TermoGlossario {
   fontes: { nome: string; url: string; acessado_em?: string }[];
   relacionados: string[];
   revisadoEm: string;
+  /** Título e descrição escritos com a busca real do Search Console (sinônimo que as pessoas usam); null = padrão. */
+  tituloSeo: string | null;
+  descricaoSeo: string | null;
 }
 
 interface LinhaTermo {
@@ -76,6 +79,8 @@ interface LinhaTermo {
   fontes: TermoGlossario['fontes'];
   relacionados: string[];
   revisado_em: Date;
+  titulo_seo: string | null;
+  descricao_seo: string | null;
 }
 
 function termo(l: LinhaTermo): TermoGlossario {
@@ -91,6 +96,8 @@ function termo(l: LinhaTermo): TermoGlossario {
     fontes: l.fontes,
     relacionados: l.relacionados,
     revisadoEm: l.revisado_em.toISOString().slice(0, 10),
+    tituloSeo: l.titulo_seo ?? null,
+    descricaoSeo: l.descricao_seo ?? null,
   };
 }
 
@@ -123,12 +130,57 @@ export function corpoTermo(t: Pick<TermoGlossario, 'respostaDireta' | 'explicaca
   return [t.respostaDireta, t.explicacao, t.exemplo, ...t.perguntas.map((p) => `${p.pergunta} ${p.resposta}`)].join('\n');
 }
 
-/** Para onde levar quem lê cada assunto (a página do termo mostra este link; o portão conta o mesmo). */
-export const PROXIMO_PASSO: Record<string, { href: string; texto: string }> = {
-  pulverizacao: { href: '/ferramentas/delta-t', texto: 'Calcule o delta T agora' },
-  geada: { href: '/hora-de-pulverizar', texto: 'Veja o risco de geada da semana no seu município' },
-  chuva: { href: '/hora-de-pulverizar', texto: 'Veja a chuva prevista no seu município' },
-  'maquinas-usadas': { href: '/maquinas-usadas', texto: 'Veja máquinas usadas à venda (anunciar é grátis)' },
+/**
+ * Para onde levar quem lê cada assunto, logo depois da resposta (a página do termo mostra; o portão conta o link).
+ * `noApp`: abre o app no navegador, que entrega na hora e sem cadastro (chuva, geada e preço do lugar onde a pessoa está).
+ */
+export interface ProximoPasso {
+  href: string;
+  texto: string;
+  detalhe: string;
+  botao: string;
+  noApp: boolean;
+  outro?: { href: string; texto: string };
+}
+
+export const PROXIMO_PASSO: Record<string, ProximoPasso> = {
+  pulverizacao: {
+    href: '/ferramentas/delta-t',
+    texto: 'Calcule o delta T agora',
+    detalhe: 'Temperatura e umidade viram delta T na hora, com a faixa boa para aplicar.',
+    botao: 'Abrir a calculadora grátis',
+    noApp: false,
+  },
+  chuva: {
+    href: '/',
+    texto: 'Quanto vai chover onde você está?',
+    detalhe: 'O app mostra a chuva prevista hora a hora e dia a dia, em milímetros, para o lugar onde você está. Grátis e sem cadastro.',
+    botao: 'Ver a chuva do meu local',
+    noApp: true,
+    outro: { href: '/hora-de-pulverizar', texto: 'ou veja a previsão por município' },
+  },
+  geada: {
+    href: '/',
+    texto: 'Vai gear na sua lavoura?',
+    detalhe: 'O app mostra na tela quando há risco de geada nos próximos dias no lugar onde você está. Grátis e sem cadastro.',
+    botao: 'Ver o risco de geada',
+    noApp: true,
+    outro: { href: '/hora-de-pulverizar', texto: 'ou veja a semana por município' },
+  },
+  precos: {
+    href: '/precos',
+    texto: 'Preço do dia da soja, do milho e do trigo',
+    detalhe: 'Indicadores diários do Cepea e o dólar PTAX, no app. Grátis e sem cadastro.',
+    botao: 'Ver os preços do dia',
+    noApp: true,
+  },
+  'maquinas-usadas': {
+    href: '/maquinas-usadas',
+    texto: 'Máquinas usadas à venda',
+    detalhe: 'Tratores, colheitadeiras, plantadeiras, silos e secadores. Anunciar é grátis e sem comissão.',
+    botao: 'Ver as máquinas',
+    noApp: false,
+  },
 };
 
 export function modeloTermo(t: TermoGlossario, linksEntrada: number, mesmoCluster: string[] = []): ModeloPagina {
@@ -144,19 +196,21 @@ export function modeloTermo(t: TermoGlossario, linksEntrada: number, mesmoCluste
     corpo: corpoTermo(t),
     valorProprio: 'Exemplo prático de lavoura e ligação direta com a calculadora e a previsão por município do Grão Raiz.',
     fontes: t.fontes,
-    linksSaida: ['/glossario', '/sobre', ...t.relacionados.map((s) => `/glossario/${s}`), ...mesmoCluster.map((s) => `/glossario/${s}`), ...(passo ? [passo.href] : [])],
+    linksSaida: ['/glossario', '/sobre', ...t.relacionados.map((s) => `/glossario/${s}`), ...mesmoCluster.map((s) => `/glossario/${s}`), ...(passo ? [passo.href, ...(passo.outro ? [passo.outro.href] : [])] : [])],
     linksEntrada,
     isca: t.cluster === 'maquinas-usadas' ? 'anunciar-maquina' : t.cluster === 'pulverizacao' ? 'calculadora-delta-t' : 'app-talhao',
     jsonLd: ['DefinedTerm', 'BreadcrumbList', ...(t.perguntas.length ? ['FAQPage'] : [])],
   };
 }
 
-export function tituloTermo(t: Pick<TermoGlossario, 'termo'>): string {
+export function tituloTermo(t: Pick<TermoGlossario, 'termo'> & { tituloSeo?: string | null }): string {
+  if (t.tituloSeo?.trim()) return t.tituloSeo.trim();
   const base = `${t.termo}: o que é e como usar na lavoura`;
   return base.length <= 60 ? base : `${t.termo}: o que é`.slice(0, 60);
 }
 
-export function descricaoTermo(t: Pick<TermoGlossario, 'respostaDireta'>): string {
+export function descricaoTermo(t: Pick<TermoGlossario, 'respostaDireta'> & { descricaoSeo?: string | null }): string {
+  if (t.descricaoSeo?.trim()) return t.descricaoSeo.trim();
   const r = t.respostaDireta.replace(/\s+/g, ' ').trim();
   if (r.length <= 155) return r.length >= 70 ? r : `${r} Veja exemplo prático e fontes.`.slice(0, 155);
   return `${r.slice(0, 152).replace(/\s+\S*$/, '')}...`;

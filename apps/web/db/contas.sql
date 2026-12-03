@@ -149,6 +149,16 @@ create index if not exists inscricao_push_conta on app.inscricao_push (conta_id)
 -- O WhatsApp do vendedor deixou de ser pedido (a conversa é pelo app); anúncios antigos podem ter.
 alter table app.anuncio alter column whatsapp drop not null;
 
+-- E-mails automáticos de quem cria conta (desde 03/12/2026): boas-vindas e um lembrete do talhão, no máximo um de
+-- cada, com descadastro em 1 clique (dicas_email_desligadas_em). Avisos de mensagem e de senha não dependem disso.
+create table if not exists app.email_ciclo (
+  conta_id    uuid        not null references app.conta (id) on delete cascade,
+  tipo        text        not null check (tipo in ('boas_vindas', 'lembrete_talhao')),
+  enviado_em  timestamptz not null default now(),
+  primary key (conta_id, tipo)
+);
+alter table app.conta add column if not exists dicas_email_desligadas_em timestamptz;
+
 comment on table app.conversa is 'Conversas entre comprador e vendedor de um anúncio, pelo app.';
 comment on table app.mensagem is 'Mensagens das conversas dos classificados.';
 comment on table app.inscricao_push is 'Inscrições de push (navegador ou app) para avisar de mensagem nova.';

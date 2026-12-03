@@ -47,7 +47,9 @@ export function proxy(request: NextRequest) {
 
   // Painel sem cookie de sessão: vai direto para a entrada. A sessão em si é conferida em cada tela e ação.
   // Em produção usa o endereço público (atrás do proxy do Railway o host interno da requisição não é o público).
-  if (pathname.startsWith('/admin') && pathname !== '/admin/entrar' && request.method === 'GET' && !request.cookies.has(COOKIE_ADMIN)) {
+  // O painel de crescimento também abre com a chave de serviço do Prospecta (conferida na própria rota).
+  const chaveCrescimento = pathname.startsWith('/admin/crescimento') && request.headers.has('x-admin-key');
+  if (pathname.startsWith('/admin') && pathname !== '/admin/entrar' && request.method === 'GET' && !request.cookies.has(COOKIE_ADMIN) && !chaveCrescimento) {
     const destino = new URL('/admin/entrar', SITE_URL.startsWith('https://') ? SITE_URL : request.url);
     const resposta = NextResponse.redirect(destino, 307);
     resposta.headers.set('Cache-Control', 'no-store');

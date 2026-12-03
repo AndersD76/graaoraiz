@@ -27,6 +27,7 @@ export default function Privacidade() {
       <h2>Resumo</h2>
       <ul>
         <li>Para usar o app você cria uma conta com nome, e-mail e senha. A senha é guardada protegida (embaralhada), nunca em texto.</li>
+        <li>Pelo e-mail da conta mandamos só o necessário: recuperação de senha, aviso de mensagem nos classificados e, nos primeiros dias, até dois e-mails de boas-vindas, com descadastro em 1 clique.</li>
         <li>Seus talhões, chuvas, caderno e preferências ficam guardados na sua conta, num banco de dados na nuvem, para você trocar de aparelho sem perder nada.</li>
         <li>Para buscar previsão, satélite, município e a checagem de EUDR e crédito rural, o app envia a localização ou o contorno do talhão aos serviços citados abaixo, sem o seu nome.</li>
         <li>Nos classificados de máquinas, o anúncio é público e comprador e vendedor conversam pelo app; as mensagens ficam guardadas na conta de cada um.</li>

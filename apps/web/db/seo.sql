@@ -74,6 +74,9 @@ create table if not exists app.seo_glossario (
   relacionados    text[] not null default '{}',
   revisado_em     date not null default current_date
 );
+-- Título e descrição com a busca real (Search Console), quando ela usa outro nome para o termo.
+alter table app.seo_glossario add column if not exists titulo_seo text check (char_length(titulo_seo) <= 70);
+alter table app.seo_glossario add column if not exists descricao_seo text check (char_length(descricao_seo) <= 170);
 
 -- Iscas: quem pediu o boletim, a checklist etc. Opt-in de marketing separado e desmarcado; descadastro em 1 clique.
 create table if not exists app.lead (
@@ -137,4 +140,23 @@ create table if not exists app.seo_anotacao (
   tipo      text not null,                          -- deploy | onda | marco
   texto     text not null,
   criado_em timestamptz not null default now()
+);
+
+-- Painel de crescimento (/admin/crescimento, mostrado no Prospecta): o estado das tarefas do dono (a lista
+-- e o passo a passo ficam no código, lib/crescimento/tarefas.ts) e o retrato diário das buscas do Search
+-- Console dos últimos 28 dias, por consulta e página (para achar a posição 4–20 sem clique).
+create table if not exists app.tarefa_dono (
+  chave         text primary key check (char_length(chave) <= 80),
+  status        text not null check (status in ('aberta', 'feita', 'adiada')),
+  atualizado_em timestamptz not null default now()
+);
+
+create table if not exists app.seo_gsc_28d (
+  consulta    text not null,
+  pagina      text not null,
+  cliques     integer not null,
+  impressoes  integer not null,
+  posicao     numeric not null,
+  atualizado_em timestamptz not null default now(),
+  primary key (consulta, pagina)
 );

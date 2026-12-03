@@ -1,10 +1,10 @@
 // Rotina de produção contínua do SEO: roda de hora em hora (instrumentation.ts chama /api/cron/seo).
 // Cada parte decide se é a hora dela, então rodar de novo não duplica nada.
+import { rodarCicloEmails } from '@/lib/ciclo-emails';
 import { banco } from '@/lib/contas';
 import { SITE_URL } from '@/lib/config';
 import { avisarIndexNow, chaveIndexNow } from '@/lib/indexnow';
-import { bingConfigurado, enviarSitemapsGsc, gscConfigurado, ingerirBing, ingerirSearchConsole } from './buscadores';
-import { enviarResumoSemanal } from './resumo';
+import { bingConfigurado, enviarSitemapsGsc, gscConfigurado, ingerirBing, ingerirSearchConsole, retratoGsc28d } from './buscadores';
 import { enviarBoletins } from './leads';
 import { gravarMetricasDoDia, publicarOnda } from './paginas';
 
@@ -64,18 +64,22 @@ export async function rodarRotina(forcar: Partial<Record<'onda' | 'glossario' | 
       if ((forcar.buscadores || (hora >= 7 && !(await feitoHoje('buscadores')))) && (gscConfigurado() || bingConfigurado())) {
         const gsc = await ingerirSearchConsole().catch((e: unknown) => ({ erro: e instanceof Error ? e.message : 'falha' }));
         const bing = await ingerirBing().catch((e: unknown) => ({ erro: e instanceof Error ? e.message : 'falha' }));
-        await marcarFeito('buscadores', { gsc, bing });
-        resultado.buscadores = { gsc, bing };
+        const retrato = await retratoGsc28d().catch((e: unknown) => ({ erro: e instanceof Error ? e.message : 'falha' }));
+        await marcarFeito('buscadores', { gsc, bing, retrato });
+        resultado.buscadores = { gsc, bing, retrato };
       }
 
-      // Segunda-feira de manhã: resumo semanal por e-mail para os administradores e sitemaps ao Search Console.
+      // Segunda-feira de manhã: sitemaps ao Search Console. O resumo da semana não vai mais por e-mail ao dono
+      // (desde 03/12/2026): números, alertas e ações ficam no painel /admin/crescimento, que o Prospecta mostra.
       const segunda = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'America/Sao_Paulo' }).format(new Date()) === 'Mon';
       if (forcar.resumo || (segunda && hora >= 7 && !(await feitoHoje('resumo_semanal')))) {
-        const resumo = await enviarResumoSemanal().catch((e: unknown) => ({ erro: e instanceof Error ? e.message : 'falha' }));
         const sitemaps = await enviarSitemapsGsc().catch(() => 0);
-        await marcarFeito('resumo_semanal', { resumo, sitemaps });
-        resultado.resumo_semanal = { resumo, sitemaps };
+        await marcarFeito('resumo_semanal', { sitemaps });
+        resultado.resumo_semanal = { sitemaps };
       }
+
+      // Boas-vindas e lembrete do talhão para quem criou conta (no máximo um de cada; lib/ciclo-emails.ts).
+      resultado.ciclo_emails = await rodarCicloEmails().catch((e: unknown) => ({ erro: e instanceof Error ? e.message : 'falha' }));
 
       if (forcar.boletim || (hora >= 5 && hora <= 9 && !(await feitoHoje('boletim')))) {
         const b = await enviarBoletins();

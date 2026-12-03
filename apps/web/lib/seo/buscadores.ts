@@ -107,6 +107,51 @@ export async function ingerirSearchConsole(dias = 3): Promise<{ linhas: number }
 }
 
 /** Envia os sitemaps ao Search Console (API) — feito uma vez por semana pela rotina. */
+/**
+ * Retrato das buscas dos últimos 28 dias por consulta e página (posição média, impressões, cliques), trocado
+ * inteiro a cada dia. É dele que o painel de crescimento tira as consultas na posição 4–20 sem clique.
+ */
+export async function retratoGsc28d(): Promise<{ linhas: number }> {
+  if (!gscConfigurado()) return { linhas: 0 };
+  const token = await tokenGoogle();
+  const fim = new Date(Date.now() - 2 * 86_400_000).toISOString().slice(0, 10);
+  const inicio = new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10);
+  const r = await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(propriedadeGsc())}/searchAnalytics/query`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ startDate: inicio, endDate: fim, dimensions: ['query', 'page'], rowLimit: 5000 }),
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!r.ok) throw new Error(`Search Console ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  const linhas = (((await r.json()) as { rows?: LinhaGsc[] }).rows ?? []).filter((l) => l.keys[0] && l.keys[0].length <= 200);
+  const cliente = await banco().connect();
+  try {
+    await cliente.query('begin');
+    await cliente.query('delete from app.seo_gsc_28d');
+    for (const l of linhas) {
+      const caminho = (() => {
+        try {
+          return new URL(l.keys[1]).pathname;
+        } catch {
+          return l.keys[1];
+        }
+      })();
+      await cliente.query(
+        `insert into app.seo_gsc_28d (consulta, pagina, cliques, impressoes, posicao) values ($1, $2, $3, $4, $5)
+         on conflict (consulta, pagina) do update set cliques = excluded.cliques, impressoes = excluded.impressoes, posicao = excluded.posicao`,
+        [l.keys[0].toLowerCase(), caminho, l.clicks, l.impressions, l.position],
+      );
+    }
+    await cliente.query('commit');
+  } catch (e) {
+    await cliente.query('rollback');
+    throw e;
+  } finally {
+    cliente.release();
+  }
+  return { linhas: linhas.length };
+}
+
 export async function enviarSitemapsGsc(): Promise<number> {
   if (!gscConfigurado()) return 0;
   const token = await tokenGoogle();

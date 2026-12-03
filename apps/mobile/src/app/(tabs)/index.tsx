@@ -4,6 +4,7 @@ import { useEffect, useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { CapaTempo } from '@/components/capa-tempo';
+import { CartaoIndicacao } from '@/components/cartao-indicacao';
 import { CartaoMercado } from '@/components/cartao-mercado';
 import { RodapeFonte, SeletorTalhao } from '@/components/clima';
 import { ConviteTalhao, SemTalhao } from '@/components/sem-talhao';
@@ -246,6 +247,8 @@ export default function HojeScreen() {
             {erroPrevisao}
             {convite}
             {vigia}
+            {/* Depois do primeiro valor (talhão com previsão): indicar e dar a opinião. */}
+            {temPrevisao && !consulta && !conta?.demo ? <CartaoIndicacao /> : null}
             {computador ? (
               <>
                 {proximasHoras}

@@ -1,8 +1,6 @@
-// Resumo semanal do SEO por e-mail para os administradores, com os alertas da semana.
-// Sai na segunda de manhã (rotina.ts). Sem a chave da Resend, não envia e o painel continua mostrando tudo.
-import { SITE_URL } from '@/lib/config';
+// Números e alertas da semana do SEO, para o painel de crescimento (/admin/crescimento, mostrado no Prospecta).
+// Desde 03/12/2026 nada disso vai por e-mail ao dono.
 import { banco } from '@/lib/contas';
-import { enviarEmail } from '@/lib/email';
 import { gscConfigurado } from './buscadores';
 
 const fmt = new Intl.NumberFormat('pt-BR');
@@ -39,12 +37,20 @@ export async function alertasDaSemana(): Promise<Alerta[]> {
   return alertas;
 }
 
-export async function enviarResumoSemanal(): Promise<{ enviados: number }> {
-  if (!process.env.RESEND_API_KEY) return { enviados: 0 };
-  const admins = await banco().query<{ email: string }>('select email from app.conta where admin and not demo');
-  if (!admins.rows.length) return { enviados: 0 };
-  const d = (
-    await banco().query<{ publicadas_semana: number; publicadas: number; fila: number; leads: number; organicas: number; ia: number; crawlers: number }>(
+export interface NumerosSemana {
+  publicadas_semana: number;
+  publicadas: number;
+  fila: number;
+  leads: number;
+  organicas: number;
+  ia: number;
+  crawlers: number;
+}
+
+/** Números da semana (os mesmos do antigo e-mail de resumo), para o painel de crescimento. */
+export async function numerosDaSemana(): Promise<NumerosSemana> {
+  return (
+    await banco().query<NumerosSemana>(
       `select (select count(*)::int from app.seo_pagina where publicada_em > now() - interval '7 days') as publicadas_semana,
               (select count(*)::int from app.seo_pagina where status = 'publicada') as publicadas,
               (select count(*)::int from app.seo_pagina where status = 'fila') as fila,
@@ -54,39 +60,4 @@ export async function enviarResumoSemanal(): Promise<{ enviados: number }> {
               (select count(*)::int from app.evento where nome = 'crawler_ai_hit' and criado_em > now() - interval '7 days') as crawlers`,
     )
   ).rows[0];
-  const top = await banco().query<{ pagina: string; n: number }>(
-    `select pagina, count(*)::int as n from app.evento where nome = 'pagina_vista' and criado_em > now() - interval '7 days' and pagina is not null
-      group by 1 order by 2 desc limit 5`,
-  );
-  const alertas = await alertasDaSemana();
-  const acoes = [
-    alertas.length ? 'Resolver os alertas abaixo.' : null,
-    d.leads ? null : 'Divulgar uma página de município no WhatsApp de produtores (fila de distribuição no painel).',
-    'Contatar 5 alvos de link da aba "Alvos de link" do painel.',
-    gscConfigurado() ? 'Olhar as páginas na posição 4–15 no Search Console.' : 'Conectar o Search Console (ver Integrações no painel).',
-  ].filter(Boolean).slice(0, 5);
-  const texto = [
-    'Resumo semanal do SEO do Grão Raiz',
-    '',
-    `Publicadas na semana: ${fmt.format(d.publicadas_semana)} (total no ar: ${fmt.format(d.publicadas)}; na fila: ${fmt.format(d.fila)})`,
-    `Visitas orgânicas: ${fmt.format(d.organicas)} · vindas de IAs: ${fmt.format(d.ia)} · robôs de IA: ${fmt.format(d.crawlers)}`,
-    `Leads das iscas: ${fmt.format(d.leads)}`,
-    '',
-    'Páginas mais visitadas:',
-    ...(top.rows.length ? top.rows.map((t) => `- ${t.pagina}: ${fmt.format(t.n)}`) : ['- ainda sem visitas registradas']),
-    '',
-    'Alertas:',
-    ...(alertas.length ? alertas.map((a) => `- [${a.nivel}] ${a.texto}`) : ['- nenhum']),
-    '',
-    'Próximas ações:',
-    ...acoes.map((a, i) => `${i + 1}. ${a}`),
-    '',
-    `Painel: ${SITE_URL}/admin/seo`,
-  ].join('\n');
-  let enviados = 0;
-  for (const a of admins.rows) {
-    await enviarEmail({ para: a.email, assunto: `Grão Raiz · SEO da semana: ${fmt.format(d.publicadas_semana)} publicadas, ${fmt.format(d.leads)} leads`, texto });
-    enviados++;
-  }
-  return { enviados };
 }

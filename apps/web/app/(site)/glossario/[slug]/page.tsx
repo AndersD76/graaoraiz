@@ -39,9 +39,32 @@ async function Conteudo({ params }: Props) {
       <Rastreio contexto={{ page_type: 'glossario', cluster: t.cluster, consulta_alvo: t.consulta, isca_id: t.cluster === 'pulverizacao' ? 'calculadora-delta-t' : 'app-talhao' }} />
       <Trilha itens={[{ nome: 'Glossário', caminho: '/glossario' }, { nome: t.termo, caminho }]} />
       <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-marca">{nomeCluster}</p>
-      <h1 className="mt-1 text-3xl font-bold sm:text-4xl">{t.termo}: o que é</h1>
+      <h1 className="mt-1 text-3xl font-bold sm:text-4xl">{t.tituloSeo ?? `${t.termo}: o que é`}</h1>
       <p className="mt-4 text-lg leading-relaxed">{t.respostaDireta}</p>
       <Autoria revisadoEm={t.revisadoEm} />
+
+      {/* Próximo passo logo depois da resposta: quem chegou pela busca age sem rolar a página. */}
+      {passo ? (
+        <div data-isca={t.cluster === 'pulverizacao' ? 'calculadora-delta-t' : undefined} className="mt-6 rounded-2xl border border-marca/30 bg-marca-clara p-5">
+          <p className="font-bold">{passo.texto}</p>
+          <p className="mt-1 text-texto-2">{passo.detalhe}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+            {/* <a> e não <Link>: o app web é um arquivo estático, não uma página do Next. */}
+            <a
+              href={passo.noApp ? `${passo.href}?utm_source=site&utm_medium=referral&utm_campaign=${encodeURIComponent(`glossario-${t.slug}`)}` : passo.href}
+              data-cta-produto={passo.noApp ? `glossario-${t.slug}` : undefined}
+              className="inline-flex min-h-11 items-center rounded-xl bg-marca px-5 font-semibold text-white hover:bg-marca-escura"
+            >
+              {passo.botao}
+            </a>
+            {passo.outro ? (
+              <Link href={passo.outro.href} className="font-semibold text-marca underline-offset-2 hover:underline">
+                {passo.outro.texto} →
+              </Link>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
 
       <div className="mt-8 space-y-4 leading-relaxed">
         {t.explicacao.split(/\n{2,}/).map((p) => (
@@ -55,22 +78,6 @@ async function Conteudo({ params }: Props) {
         </h2>
         <p className="mt-2 leading-relaxed">{t.exemplo}</p>
       </section>
-
-      {t.cluster === 'pulverizacao' ? (
-        <div data-isca="calculadora-delta-t" className="mt-8 rounded-2xl border border-marca/30 bg-marca-clara p-5">
-          <p className="font-bold">Calcule o delta T agora</p>
-          <p className="mt-1 text-texto-2">Temperatura e umidade viram delta T na hora, com a faixa boa para aplicar.</p>
-          <Link href="/ferramentas/delta-t" className="mt-3 inline-flex min-h-11 items-center rounded-xl bg-marca px-5 font-semibold text-white hover:bg-marca-escura">
-            Abrir a calculadora grátis
-          </Link>
-        </div>
-      ) : passo ? (
-        <p className="mt-8">
-          <Link href={passo.href} className="font-semibold text-marca underline-offset-2 hover:underline">
-            {passo.texto} →
-          </Link>
-        </p>
-      ) : null}
 
       <Perguntas perguntas={t.perguntas} />
 
