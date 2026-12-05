@@ -32,6 +32,7 @@ export default function Privacidade() {
         <li>Para buscar previsão, satélite, município e a checagem de EUDR e crédito rural, o app envia a localização ou o contorno do talhão aos serviços citados abaixo, sem o seu nome.</li>
         <li>Nos classificados de máquinas, o anúncio é público e comprador e vendedor conversam pelo app; as mensagens ficam guardadas na conta de cada um.</li>
         <li>Medimos o uso do app no nosso próprio banco, sem nome, e-mail ou WhatsApp e sem empresas de fora.</li>
+        <li>Contamos as visitas às páginas sem cookie e sem dado pessoal: o navegador usa só um número aleatório, que some quando você fecha a aba.</li>
         <li>Não vendemos dados e não usamos publicidade nem cookies de rastreamento.</li>
       </ul>
 
@@ -166,9 +167,24 @@ export default function Privacidade() {
       <p>
         <strong>Base legal:</strong> consentimento (art. 7º, I, da LGPD), que você revoga a qualquer momento pelo link do e-mail.
       </p>
+
+      <h3>2.11 Contagem de visitas</h3>
+      <p>
+        Para saber quantas pessoas visitam o Grão Raiz, contamos as visitas às páginas do site e do app no navegador, no
+        nosso próprio banco, sem cookie e sem dado pessoal. Cada aba aberta recebe um número aleatório, que o navegador
+        guarda só naquela aba e apaga quando você a fecha; ele serve apenas para juntar as páginas vistas na mesma visita.
+        Junto com esse número guardamos apenas a página de entrada, quantas páginas foram vistas, a hora do começo e do fim
+        da visita e de onde ela veio (busca, inteligência artificial, rede social, outro site ou acesso direto, e a campanha
+        do link, quando houver). Nessa contagem não guardamos IP, nome, e-mail, conta nem dados do aparelho: o tipo de
+        navegador é olhado só para descartar robôs e não é guardado. Nada disso vai para empresas de fora. Como não grava
+        cookie nem identifica ninguém, a contagem não depende do aviso de cookies.
+      </p>
+      <p>
+        <strong>Base legal:</strong> legítimo interesse em melhorar o serviço (art. 7º, IX, da LGPD).
+      </p>
       {process.env.NEXT_PUBLIC_GA4_ID ? (
         <>
-          <h3>2.11 Estatísticas do site (Google Analytics)</h3>
+          <h3>2.12 Estatísticas do site (Google Analytics)</h3>
           <p>
             Nas páginas do site, se você aceitar no aviso de cookies, o Google Analytics mede visitas e cliques de forma agregada.
             Sem o seu aceite, ele não grava cookies. Você muda a escolha a qualquer momento no aviso de cookies.

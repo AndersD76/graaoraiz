@@ -252,3 +252,22 @@ create table if not exists app.acao_admin (
   criado_em   timestamptz not null default now()
 );
 create index if not exists acao_admin_criado on app.acao_admin (criado_em desc);
+
+-- Contagem de visitas sem cookie (site e app no navegador). Mesmo bloco de lib/visitas.ts (DDL_VISITA), que o
+-- servidor roda sozinho ao subir (instrumentation.ts) se a tabela faltar. O Prospecta lê só a contagem por dia.
+create table if not exists app.visita (
+  id            bigserial   primary key,
+  sid           text        not null unique check (char_length(sid) between 8 and 64),
+  inicio        timestamptz not null default now(),
+  ultimo        timestamptz not null default now(),
+  landing       text        not null default '' check (char_length(landing) <= 300),
+  paginas       integer     not null default 1 check (paginas >= 0),
+  canal         text        not null default 'direto' check (canal in ('busca', 'ia', 'social', 'direto', 'referencia')),
+  ref_host      text        not null default '' check (char_length(ref_host) <= 120),
+  utm_source    text        not null default '' check (char_length(utm_source) <= 100),
+  utm_medium    text        not null default '' check (char_length(utm_medium) <= 100),
+  utm_campaign  text        not null default '' check (char_length(utm_campaign) <= 150),
+  interno       boolean     not null default false
+);
+create index if not exists visita_inicio on app.visita (inicio);
+comment on table app.visita is 'Visitas sem cookie: uma linha por aba (sid aleatório do sessionStorage). Sem IP, user-agent nem conta.';

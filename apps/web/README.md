@@ -26,6 +26,7 @@ As regras e URLs do Open-Meteo vêm do pacote compartilhado [`@graoraiz/clima`](
 
 | `GET /api/municipio?lat=&lon=`                                | Município do ponto pela malha do IBGE.                                                                     |
 | `GET/POST /api/anuncios`, `/api/anuncios/<id>` e subrotas      | Classificados de máquinas: listar, anunciar, editar, pausar, contato (registrado), vendido (comissão), fotos. |
+| `POST /api/visita`                                            | Contagem de visitas sem cookie (tabela `app.visita`, uma linha por aba). Mandado por `sendBeacon` do script de `lib/visitas-cliente.mjs` (páginas do site e `index.html` do app). Sempre `204`. |
 | `/painel/maquinas?chave=` e `/avaliacoes?chave=`               | Painéis internos (anúncios, vendas e comissões; avaliações). Chave em `PAINEL_CHAVE` ou `AVALIACOES_CHAVE`. |
 
 Erros de validação respondem `400 { "erro": "..." }`; falhas do Open-Meteo, `502 { "erro": "..." }`.
@@ -71,6 +72,8 @@ npm run start -w @graoraiz/web       # serve o build
 - Hoje no Railway (serviço `graaoraiz`, branch `app-clima`, cada push publica): build `npm run build -w @graoraiz/web`
   e início `npm run start -w @graoraiz/web` (variáveis `RAILPACK_BUILD_CMD` e `RAILPACK_START_CMD`), a partir da raiz
   do monorepo.
+- A tabela `app.visita` (contagem de visitas sem cookie) é criada sozinha quando o servidor sobe (`instrumentation.ts`),
+  se ainda não existir. As outras tabelas continuam em `db/contas.sql` (`node db/aplicar.mjs`).
 - Funciona em qualquer hospedagem que rode Next.js no Node.js (Vercel, Netlify, Render, Fly.io, VPS com `next start` etc.).
 - Na Vercel: importe o repositório, defina **Root Directory** como `apps/web` e configure as variáveis acima. O
   plano Hobby (gratuito) da Vercel é só para uso pessoal e não comercial — para um produto com assinatura paga, use o

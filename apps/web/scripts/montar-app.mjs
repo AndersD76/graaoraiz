@@ -5,6 +5,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { SCRIPT_VISITA } from '../lib/visitas-cliente.mjs';
+
 const web = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const origem = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
 
@@ -81,7 +83,11 @@ const indice = resolve(web, 'public/index.html');
 const html = readFileSync(indice, 'utf8')
   .replace('<html lang="en">', '<html lang="pt-BR">')
   .replace('<title>Grão Raiz</title>', `<title>${titulo}</title>\n    ${meta}\n    ${ld}`)
-  .replace(/<noscript>[\s\S]*?<\/noscript>/, semJs);
+  .replace(/<noscript>[\s\S]*?<\/noscript>/, semJs)
+  // Contagem de visitas sem cookie (app.visita), o mesmo script das páginas do site. No <head>: conta a entrada
+  // mesmo de quem sai antes de o app terminar de carregar. Função na troca: o texto não passa por padrões "$".
+  .replace('</head>', () => `  <script>${SCRIPT_VISITA}</script>\n  </head>`);
 // Sem a prévia o app funciona igual: só avisa, para não travar a publicação.
 if (!html.includes('og:image')) console.warn('Aviso: o index.html do app mudou e ficou sem a prévia do link.');
+if (!html.includes('graoraizVisita')) console.warn('Aviso: o index.html do app ficou sem a contagem de visitas (não achou </head>).');
 writeFileSync(indice, html);
