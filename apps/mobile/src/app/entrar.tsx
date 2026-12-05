@@ -1,10 +1,12 @@
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Ilustracao } from '@/components/icone';
-import { Aviso, Botao, Campo, Cartao, Chip, Linha, T, Tela } from '@/components/ui';
+import { Aviso, Botao, Campo, Cartao, Chip, Interruptor, Linha, T, Tela } from '@/components/ui';
 import { useTheme } from '@/hooks/use-theme';
+import { SITE_URL } from '@/lib/config';
 import { criarConta, entrar, ErroConta, pedirCodigo, redefinirSenha, useConta } from '@/lib/conta';
 import { obterEstado, useEstado } from '@/lib/estado';
 
@@ -26,6 +28,7 @@ export default function EntrarScreen() {
   const [senha, setSenha] = useState('');
   const [codigo, setCodigo] = useState('');
   const [codigoEnviado, setCodigoEnviado] = useState<string | null>(null);
+  const [aceite, setAceite] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [ocupado, setOcupado] = useState<'conta' | 'codigo' | null>(null);
 
@@ -83,6 +86,7 @@ export default function EntrarScreen() {
     if (!email.trim()) return setErro('Informe o e-mail.');
     if (modo === 'criar' && senha.length < 6) return setErro('A senha precisa de pelo menos 6 caracteres.');
     if (!senha) return setErro('Informe a senha.');
+    if (modo === 'criar' && !aceite) return setErro('Para criar a conta, aceite os termos de uso.');
     void executar(() => (modo === 'criar' ? criarConta(nome, email.trim(), senha) : entrar(email.trim(), senha)));
   };
 
@@ -161,6 +165,22 @@ export default function EntrarScreen() {
               onSubmitEditing={enviar}
               testID="campo-senha"
             />
+            {modo === 'criar' ? (
+              <>
+                {/* Termos com tolerância zero a ofensa e abuso: exigência das lojas para app com anúncio e conversa. */}
+                <Interruptor
+                  rotulo="Li e aceito os termos de uso"
+                  descricao="Nos classificados não é aceito conteúdo ofensivo, golpe nem abuso: quem desrespeita tem o anúncio removido e a conta suspensa."
+                  valor={aceite}
+                  aoMudar={setAceite}
+                  testID="conta-aceite"
+                />
+                <Linha style={estilos.modos}>
+                  <Botao titulo="Termos de uso" tipo="texto" aoTocar={() => WebBrowser.openBrowserAsync(`${SITE_URL}/termos`)} />
+                  <Botao titulo="Privacidade" tipo="texto" aoTocar={() => WebBrowser.openBrowserAsync(`${SITE_URL}/privacidade`)} />
+                </Linha>
+              </>
+            ) : null}
             {erro ? <Aviso tipo="ruim">{erro}</Aviso> : null}
             <Botao
               titulo={modo === 'entrar' ? 'Entrar' : modo === 'criar' ? 'Criar conta' : 'Salvar senha e entrar'}

@@ -79,8 +79,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "O Grão Raiz usa suas fotos só quando você escolhe uma imagem para registrar uma ocorrência na lavoura.",
-          "cameraPermission": "O Grão Raiz usa a câmera só quando você tira foto de uma ocorrência na lavoura (granizo, geada, praga) para guardar como prova.",
+          "photosPermission": "O Grão Raiz usa suas fotos só quando você escolhe uma imagem para registrar uma ocorrência na lavoura ou mostrar a máquina que está anunciando.",
+          "cameraPermission": "O Grão Raiz usa a câmera só quando você tira foto de uma ocorrência na lavoura (granizo, geada, praga), para guardar como prova, ou da máquina que está anunciando.",
           "microphonePermission": false
         }
       ]

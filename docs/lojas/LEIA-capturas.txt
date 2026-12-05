@@ -1,0 +1,35 @@
+Materiais visuais das lojas do Grão Raiz (gerados em 05/12/2026 a partir do app em produção, na conta de demonstração).
+Formato: arquivo | tamanho em px | legenda | campo da loja
+
+APP STORE (iPhone 6,9") — App Store Connect > versão > Capturas de tela do iPhone 6,9" (arraste na ordem)
+iphone/01-hoje.png | 1320x2868 | O vigia da sua lavoura / Geada, doença e hora de pulverizar, por talhão | Captura 1
+iphone/02-pulverizacao.png | 1320x2868 | Hora certa de pulverizar / Vento, delta T e chuva, hora a hora | Captura 2
+iphone/03-chuva.png | 1320x2868 | A chuva da safra no bolso / Seu pluviômetro e a média de 30 anos | Captura 3
+iphone/04-satelite.png | 1320x2868 | A lavoura vista de cima / Foto de satélite e vigor do talhão | Captura 4
+iphone/05-caderno.png | 1320x2868 | Caderno de campo automático / Cada aplicação com o tempo daquela hora | Captura 5
+iphone/06-dossie.png | 1320x2868 | Prova para o Proagro e o seguro / O dossiê do talhão em PDF | Captura 6
+iphone/07-precos.png | 1320x2868 | O preço do dia da sua cultura / Indicadores e aviso de preço-alvo | Captura 7
+iphone/08-maquinas.png | 1320x2868 | Máquinas usadas sem comissão / Do trator ao silo, de produtor para produtor | Captura 8
+videos/app-preview-iphone-886x1920.mp4 | 886x1920, 30 fps, H.264 + áudio AAC mudo | as mesmas legendas, trecho a trecho (Hoje, pulverização, chuva, satélite, preços, máquinas) | Prévia do app (iPhone 6,9"), até 3 por idioma; use esta como a 1ª
+
+GOOGLE PLAY — Play Console > Presença na loja > Página principal da loja
+play-icone-512.png | 512x512 | (ícone do app, sem texto) | Ícone do app
+play-destaque-1024x500.png | 1024x500 | Grão Raiz / O vigia da sua lavoura, grátis | Gráfico de recursos (imagem de destaque)
+android/01-hoje.png | 1080x1920 | O vigia da sua lavoura / Geada, doença e hora de pulverizar, por talhão | Capturas de tela do telefone 1
+android/02-pulverizacao.png | 1080x1920 | Hora certa de pulverizar / Vento, delta T e chuva, hora a hora | Telefone 2
+android/03-chuva.png | 1080x1920 | A chuva da safra no bolso / Seu pluviômetro e a média de 30 anos | Telefone 3
+android/04-satelite.png | 1080x1920 | A lavoura vista de cima / Foto de satélite e vigor do talhão | Telefone 4
+android/05-caderno.png | 1080x1920 | Caderno de campo automático / Cada aplicação com o tempo daquela hora | Telefone 5
+android/06-dossie.png | 1080x1920 | Prova para o Proagro e o seguro / O dossiê do talhão em PDF | Telefone 6
+android/07-precos.png | 1080x1920 | O preço do dia da sua cultura / Indicadores e aviso de preço-alvo | Telefone 7
+android/08-maquinas.png | 1080x1920 | Máquinas usadas sem comissão / Do trator ao silo, de produtor para produtor | Telefone 8
+tablet/01-hoje.png | 1600x2560 | O vigia da sua lavoura / Geada, doença e hora de pulverizar, por talhão | Capturas de tablet de 7" e de 10" (as mesmas 4 nos dois campos)
+tablet/02-pulverizacao.png | 1600x2560 | Hora certa de pulverizar / Vento, delta T e chuva, hora a hora | Tablet 7" e 10"
+tablet/03-chuva.png | 1600x2560 | A chuva da safra no bolso / Seu pluviômetro e a média de 30 anos | Tablet 7" e 10"
+tablet/04-caderno.png | 1600x2560 | Caderno de campo automático / Cada aplicação com o tempo daquela hora | Tablet 7" e 10"
+videos/promo-youtube-1920x1080.mp4 | 1920x1080, 30 fps, H.264 + áudio AAC mudo | as mesmas legendas, com encerramento "Grão Raiz — O vigia da sua lavoura. Grátis." | Vídeo do Google Play: suba no YouTube como "Não listado" e cole o link no campo "Vídeo"
+
+Observações
+- Tudo é tela real do app; o único ajuste é esconder o aviso "Você está na demonstração", que quem tem conta não vê.
+- Sem WhatsApp, telefone, anúncio, conversa ou avaliação inventados. Os classificados aparecem só pela vitrine (sem anúncios no ar).
+- Tempo, preços e chuva são os do dia da captura (05/12/2026): ao refazer, os números mudam.
