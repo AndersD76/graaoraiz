@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { SITE_URL } from '@/lib/config';
 import { banco } from '@/lib/contas';
 import { emailDisponivel, enviarEmail } from '@/lib/email';
+import { MENSAGEM_OFENSIVA, textoOfensivo } from '@/lib/moderacao';
 import { avisarConta } from '@/lib/push';
 import { registrarEvento } from '@/lib/telemetria';
 
@@ -15,7 +16,13 @@ export const esquemaMensagem = z.object({
   texto: z
     .string({ error: 'Escreva a mensagem.' })
     .transform((v) => v.trim())
-    .pipe(z.string().min(1, 'Escreva a mensagem.').max(MAX_MENSAGEM, `Mensagem de até ${MAX_MENSAGEM} letras.`)),
+    .pipe(
+      z
+        .string()
+        .min(1, 'Escreva a mensagem.')
+        .max(MAX_MENSAGEM, `Mensagem de até ${MAX_MENSAGEM} letras.`)
+        .refine((v) => !textoOfensivo(v), MENSAGEM_OFENSIVA),
+    ),
 });
 
 export function conversaIdValido(id: string): boolean {
@@ -26,12 +33,17 @@ export function conversaIdValido(id: string): boolean {
  * Abre (ou reabre) a conversa do comprador com o vendedor de um anúncio. Conversa nova só em anúncio no
  * ar e de outra pessoa; a que já existe abre sempre.
  */
-export async function abrirConversa(anuncioId: string, compradorId: string): Promise<{ id: string } | { problema: 'fora' | 'proprio' }> {
+export async function abrirConversa(anuncioId: string, compradorId: string): Promise<{ id: string } | { problema: 'fora' | 'proprio' | 'bloqueado' }> {
   const existente = await banco().query<{ id: string }>('select id from app.conversa where anuncio_id = $1 and comprador_id = $2', [anuncioId, compradorId]);
   if (existente.rows[0]) return { id: existente.rows[0].id };
-  const a = await banco().query<{ conta_id: string }>(`select conta_id from app.anuncio where id = $1 and situacao = 'ativo'`, [anuncioId]);
+  const a = await banco().query<{ conta_id: string; bloqueado: boolean }>(
+    `select a.conta_id, exists (select 1 from app.bloqueio b where (b.conta_id = a.conta_id and b.bloqueado_id = $2) or (b.conta_id = $2 and b.bloqueado_id = a.conta_id)) as bloqueado
+       from app.anuncio a where a.id = $1 and a.situacao = 'ativo'`,
+    [anuncioId, compradorId],
+  );
   if (!a.rows[0]) return { problema: 'fora' };
   if (a.rows[0].conta_id === compradorId) return { problema: 'proprio' };
+  if (a.rows[0].bloqueado) return { problema: 'bloqueado' };
   const r = await banco().query<{ id: string }>(
     `insert into app.conversa (anuncio_id, comprador_id, vendedor_id) values ($1, $2, $3)
      on conflict (anuncio_id, comprador_id) do update set anuncio_id = excluded.anuncio_id returning id`,
@@ -96,7 +108,7 @@ export async function listarConversas(contaId: string): Promise<{ conversas: Con
  * Abrir a conversa marca como lida. null quando não existe ou não é da conta.
  */
 export async function abrirMensagens(conversaId: string, contaId: string, depois: number | null): Promise<ConversaAberta | null> {
-  const c = await banco().query<LinhaConversa & { outro_leu_em: Date }>(
+  const c = await banco().query<LinhaConversa & { outro_leu_em: Date; eu_bloqueei: boolean; fui_bloqueado: boolean }>(
     `update app.conversa c set
         lida_vendedor_em = case when c.vendedor_id = $1 then now() else c.lida_vendedor_em end,
         lida_comprador_em = case when c.comprador_id = $1 then now() else c.lida_comprador_em end
@@ -106,7 +118,9 @@ export async function abrirMensagens(conversaId: string, contaId: string, depois
       returning c.id, c.anuncio_id, a.titulo, a.fotos[1]::text as foto, a.preco, a.situacao,
         case when c.vendedor_id = $1 then 'vendedor' else 'comprador' end as papel,
         split_part(o.nome, ' ', 1) as com, c.atualizado_em,
-        case when c.vendedor_id = $1 then c.lida_comprador_em else c.lida_vendedor_em end as outro_leu_em`,
+        case when c.vendedor_id = $1 then c.lida_comprador_em else c.lida_vendedor_em end as outro_leu_em,
+        exists (select 1 from app.bloqueio b where b.conta_id = $1 and b.bloqueado_id = o.id) as eu_bloqueei,
+        exists (select 1 from app.bloqueio b where b.conta_id = o.id and b.bloqueado_id = $1) as fui_bloqueado`,
     [contaId, conversaId],
   );
   const l = c.rows[0];
@@ -122,7 +136,7 @@ export async function abrirMensagens(conversaId: string, contaId: string, depois
           [conversaId, contaId, depois],
         );
   const mensagens: MensagemConversa[] = m.rows.map((x) => ({ id: Number(x.id), texto: x.texto, minha: x.minha, em: x.criado_em.toISOString() }));
-  return { ...cabecalho(l), mensagens, outroLeuEm: l.outro_leu_em.toISOString() };
+  return { ...cabecalho(l), mensagens, outroLeuEm: l.outro_leu_em.toISOString(), bloqueio: l.eu_bloqueei ? 'eu' : l.fui_bloqueado ? 'outro' : null };
 }
 
 interface Destino {
@@ -138,14 +152,23 @@ interface Destino {
   primeira: boolean;
 }
 
-/** Grava a mensagem. null quando a conversa não é da conta; "fora" quando o anúncio foi tirado do ar. */
-export async function gravarMensagem(conversaId: string, contaId: string, texto: string): Promise<{ mensagem: MensagemConversa; destino: Destino } | null | 'fora'> {
-  const d = await banco().query<Destino & { situacao: SituacaoAnuncio }>(
+/**
+ * Grava a mensagem. null quando a conversa não é da conta; "fora" quando o anúncio foi tirado do ar; "bloqueada"
+ * quando uma das pessoas bloqueou a outra; "suspensa" quando a conta de quem manda foi suspensa pela moderação.
+ */
+export async function gravarMensagem(
+  conversaId: string,
+  contaId: string,
+  texto: string,
+): Promise<{ mensagem: MensagemConversa; destino: Destino } | null | 'fora' | 'bloqueada' | 'suspensa'> {
+  const d = await banco().query<Destino & { situacao: SituacaoAnuncio; suspensa: boolean; bloqueada: boolean }>(
     `select c.id as conversa, c.anuncio_id as anuncio, a.titulo, a.situacao, split_part(eu.nome, ' ', 1) as autor,
         o.id as outro, o.email as outro_email, o.demo as outro_demo,
         case when c.vendedor_id = $1 then 'comprador' else 'vendedor' end as papel_outro,
         case when c.vendedor_id = $1 then c.email_comprador_em else c.email_vendedor_em end as email_em,
-        not exists (select 1 from app.mensagem x where x.conversa_id = c.id) as primeira
+        not exists (select 1 from app.mensagem x where x.conversa_id = c.id) as primeira,
+        eu.suspensa_em is not null as suspensa,
+        exists (select 1 from app.bloqueio b where (b.conta_id = $1 and b.bloqueado_id = o.id) or (b.conta_id = o.id and b.bloqueado_id = $1)) as bloqueada
        from app.conversa c join app.anuncio a on a.id = c.anuncio_id join app.conta eu on eu.id = $1
        join app.conta o on o.id = case when c.vendedor_id = $1 then c.comprador_id else c.vendedor_id end
       where c.id = $2 and (c.vendedor_id = $1 or c.comprador_id = $1)`,
@@ -154,6 +177,8 @@ export async function gravarMensagem(conversaId: string, contaId: string, texto:
   const destino = d.rows[0];
   if (!destino) return null;
   if (destino.situacao === 'removido') return 'fora';
+  if (destino.suspensa) return 'suspensa';
+  if (destino.bloqueada) return 'bloqueada';
   const r = await banco().query<{ id: string; criado_em: Date }>(
     'insert into app.mensagem (conversa_id, autor_id, texto) values ($1, $2, $3) returning id, criado_em',
     [conversaId, contaId, texto],

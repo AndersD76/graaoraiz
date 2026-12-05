@@ -1,6 +1,7 @@
 import { ORDENS_ANUNCIO, UFS_BRASIL } from '@graoraiz/clima';
 import { banco, contaDaRequisicao, CORS, erro, json, lerCorpo, preflight } from '@/lib/contas';
 import { cobraComissao, comissaoPercentual, esquemaAnuncio, fotosDaConta, type LinhaAnuncio, resumo } from '@/lib/maquinas';
+import { contaSuspensa, MENSAGEM_SUSPENSA } from '@/lib/moderacao';
 import { registrarEvento } from '@/lib/telemetria';
 import { primeiraMensagem } from '@/lib/validacao';
 import { vitrineMudou } from '@/lib/vitrine';
@@ -55,6 +56,7 @@ export async function POST(request: Request) {
     const auth = await contaDaRequisicao(request);
     if ('falha' in auth) return auth.falha;
     if (auth.conta.demo) return erro(403, 'A conta de demonstração não anuncia. Crie sua conta para anunciar.');
+    if (await contaSuspensa(auth.conta.id)) return erro(403, MENSAGEM_SUSPENSA);
     const corpo = lido.corpo as { aceiteComissao?: unknown } | null;
     // O nome do campo ficou da época da comissão; hoje ele registra o aceite dos termos de uso.
     if (corpo?.aceiteComissao !== true) {

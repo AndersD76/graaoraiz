@@ -31,6 +31,7 @@ describe('página do painel', () => {
     semana: { numeros: { publicadas_semana: 1, publicadas: 2, fila: 3, leads: 0, organicas: 4, ia: 0, crawlers: 10 }, alertas: [] },
     parcerias: { lista: [{ id: 7, nome: 'Cooperativa', tipo: 'cooperativa', uf: 'RS', contato: 'site', url_site: 'https://exemplo.com.br', mensagem: 'Olá' }], porStatus: { a_contatar: 1 } },
     textosParados: 5,
+    denuncias: 0,
     historico: [],
   };
 

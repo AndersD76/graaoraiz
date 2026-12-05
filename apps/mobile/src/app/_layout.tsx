@@ -117,6 +117,7 @@ export default function RootLayout() {
         <Stack.Screen name="meus-anuncios" options={{ title: 'Meus anúncios' }} />
         <Stack.Screen name="conversas" options={{ title: 'Conversas' }} />
         <Stack.Screen name="conversa/[id]" options={{ title: 'Conversa' }} />
+        <Stack.Screen name="denunciar" options={{ title: 'Denunciar', presentation: 'modal' }} />
       </Stack>
     </ThemeProvider>
   );

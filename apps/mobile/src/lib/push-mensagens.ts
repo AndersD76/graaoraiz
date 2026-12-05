@@ -20,8 +20,14 @@ function projetoEas(): string | null {
   return extra?.eas?.projectId ?? Constants.easConfig?.projectId ?? null;
 }
 
+/** No Android o push passa pelo Firebase: sem o google-services.json na build (extra.temFcm), avisa por e-mail. */
+function pushDisponivel(): boolean {
+  if (Platform.OS !== 'android') return true;
+  return Boolean((Constants.expoConfig?.extra as { temFcm?: boolean } | undefined)?.temFcm);
+}
+
 export async function estadoAvisosMensagem(): Promise<EstadoAvisosMensagem> {
-  if (!projetoEas()) return 'indisponivel';
+  if (!projetoEas() || !pushDisponivel()) return 'indisponivel';
   const { status } = await Notifications.getPermissionsAsync();
   if (status === 'denied') return 'negado';
   return status === 'granted' && ler<string>(CHAVE) ? 'ativo' : 'desligado';
@@ -30,7 +36,7 @@ export async function estadoAvisosMensagem(): Promise<EstadoAvisosMensagem> {
 /** Pede a permissão e registra este aparelho na conta. Chamar a partir de um toque da pessoa. */
 export async function ativarAvisosMensagem(): Promise<EstadoAvisosMensagem> {
   const projectId = projetoEas();
-  if (!projectId) return 'indisponivel';
+  if (!projectId || !pushDisponivel()) return 'indisponivel';
   const permissao = await Notifications.requestPermissionsAsync();
   if (permissao.status !== 'granted') return permissao.canAskAgain ? 'desligado' : 'negado';
   if (Platform.OS === 'android') {

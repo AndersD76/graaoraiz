@@ -29,8 +29,8 @@ export function CartaoAvisosMensagem({ compacto = false }: { compacto?: boolean 
   if (estado === 'indisponivel') {
     return compacto ? null : (
       <Aviso tipo="info" titulo="Aviso de mensagem por e-mail">
-        Aqui não dá para receber aviso de mensagem: quando alguém responder, avisamos no seu e-mail. No iPhone, adicione o site à tela de
-        início para receber o aviso.
+        Aqui não dá para receber aviso de mensagem: quando alguém responder, avisamos no seu e-mail.
+        {Platform.OS === 'web' ? ' No iPhone, adicione o site à tela de início para receber o aviso.' : ''}
       </Aviso>
     );
   }

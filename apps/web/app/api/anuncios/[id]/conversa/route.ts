@@ -18,7 +18,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     if (auth.conta.demo) return erro(403, 'Crie sua conta grátis para conversar com o vendedor.');
     if (!permitido(auth.conta.id)) return erro(429, 'Muitas conversas seguidas. Espere um pouco e tente de novo.');
     const r = await abrirConversa(id, auth.conta.id);
-    if ('problema' in r) return r.problema === 'proprio' ? erro(400, 'Este anúncio é seu.') : erro(404, 'Este anúncio saiu do ar.');
+    if ('problema' in r) {
+      if (r.problema === 'proprio') return erro(400, 'Este anúncio é seu.');
+      if (r.problema === 'bloqueado') return erro(403, 'Não dá para conversar com este vendedor.');
+      return erro(404, 'Este anúncio saiu do ar.');
+    }
     return json({ id: r.id });
   } catch (e) {
     console.error('[conversas] falha ao abrir:', e instanceof Error ? e.message : e);

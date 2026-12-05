@@ -97,6 +97,13 @@ export default function Termos() {
           Nas conversas entre comprador e vendedor, é proibido mandar propaganda, corrente, golpe ou ofensa, ou pedir
           pagamento adiantado para reservar. Podemos encerrar conversas e suspender contas que descumpram estas regras.
         </li>
+        <li id="denuncias">
+          <strong>Tolerância zero com conteúdo ofensivo ou abusivo.</strong> Não é permitido publicar em anúncio nem
+          mandar em conversa conteúdo ofensivo, discriminatório, sexual, violento, ameaça ou assédio. O app barra palavras
+          ofensivas antes de publicar. Qualquer pessoa pode denunciar um anúncio ou uma conversa pelo botão
+          &quot;Denunciar&quot; e bloquear, na própria conversa, quem a incomoda. Revisamos cada denúncia em até 24 horas:
+          tiramos do ar o conteúdo que descumpre estes termos e suspendemos a conta de quem o publicou.
+        </li>
         {cobraComissao() ? (
           <li>
             <strong>Comissão.</strong> Anunciar é grátis. Ao publicar, o vendedor aceita pagar ao Grão Raiz uma comissão

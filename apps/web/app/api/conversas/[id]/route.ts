@@ -3,6 +3,7 @@ import { after } from 'next/server';
 import { contaDaRequisicao, erro, json, lerCorpo, preflight } from '@/lib/contas';
 import { abrirMensagens, avisarMensagem, conversaIdValido, esquemaMensagem, gravarMensagem } from '@/lib/conversas';
 import { criarLimite } from '@/lib/limite';
+import { MENSAGEM_SUSPENSA } from '@/lib/moderacao';
 import { primeiraMensagem } from '@/lib/validacao';
 
 // Freio contra spam: 20 mensagens por minuto e 300 por dia por conta.
@@ -47,6 +48,8 @@ export async function POST(request: Request, { params }: Contexto) {
     const r = await gravarMensagem(id, auth.conta.id, validacao.data.texto);
     if (r === null) return erro(404, 'Conversa não encontrada.');
     if (r === 'fora') return erro(410, 'Este anúncio saiu do ar: a conversa foi encerrada.');
+    if (r === 'suspensa') return erro(403, MENSAGEM_SUSPENSA);
+    if (r === 'bloqueada') return erro(403, 'Não dá para mandar mensagem nesta conversa: uma das pessoas bloqueou a outra.');
     after(() => avisarMensagem(r.destino, validacao.data.texto));
     return json({ mensagem: r.mensagem });
   } catch (e) {

@@ -106,6 +106,13 @@ export default function Privacidade() {
         é grátis: não cobramos comissão.
       </p>
       <p>
+        <strong>Denúncias e bloqueios.</strong> Se você denuncia um anúncio ou uma conversa, guardamos o motivo, o que você
+        escreveu e quem foi denunciado; a pessoa denunciada não fica sabendo quem denunciou. Para decidir, o administrador
+        do Grão Raiz lê o anúncio ou as últimas mensagens que a pessoa denunciada mandou naquela conversa. Só nesse caso
+        alguém além das duas pessoas lê as mensagens. Se você bloqueia alguém, guardamos o bloqueio até você desbloquear
+        ou excluir a conta.
+      </p>
+      <p>
         <strong>Base legal:</strong> execução de contrato (art. 7º, V, da LGPD).
       </p>
 
@@ -177,6 +184,7 @@ export default function Privacidade() {
         <li>Conta, dados da lavoura, anúncios e registros de contato: enquanto a conta existir. Ao excluir a conta, eles são apagados.</li>
         <li>Registros de uso do app: até 24 meses. Ao excluir a conta, eles deixam de ser ligados a ela.</li>
         <li>Registros de venda: enquanto a conta existir. Ao excluir a conta, eles são apagados.</li>
+        <li>Denúncias e bloqueios: enquanto as contas envolvidas existirem. Ao excluir a conta, eles são apagados.</li>
         <li>E-mail do boletim: até você sair pelo link do e-mail; depois disso, fica só o registro do descadastro.</li>
         <li>Avaliações: até 12 meses ou até você pedir a remoção.</li>
         <li>Registros de acesso: 6 meses, como pede o Marco Civil da Internet.</li>

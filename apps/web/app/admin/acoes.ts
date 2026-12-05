@@ -242,3 +242,60 @@ export async function mudarStatusTexto(dados: FormData): Promise<void> {
   if (r.rows[0]) await registrarAcao(admin, 'texto_atualizado', String(id), { titulo: r.rows[0].titulo.slice(0, 80), status });
   refresh();
 }
+
+// ---------- moderação: denúncias de anúncio e de conversa ----------
+
+/** Descarta a denúncia (nada errado) ou marca como procedente (a ação foi tomada em outro botão). */
+export async function resolverDenuncia(dados: FormData): Promise<void> {
+  const admin = await exigirAdmin();
+  const id = Number(texto(dados, 'id'));
+  const decisao = texto(dados, 'decisao');
+  if (!Number.isInteger(id) || id <= 0 || (decisao !== 'descartada' && decisao !== 'procedente')) return;
+  const r = await banco().query("update app.denuncia set situacao = $2, resolvida_em = now() where id = $1 and situacao = 'aberta'", [id, decisao]);
+  if (r.rowCount) await registrarAcao(admin, decisao === 'descartada' ? 'denuncia_descartada' : 'denuncia_procedente', String(id));
+  refresh();
+}
+
+/** Tira do ar o anúncio denunciado e fecha as denúncias abertas dele como procedentes. */
+export async function removerAnuncioDenunciado(dados: FormData): Promise<void> {
+  const admin = await exigirAdmin();
+  const id = texto(dados, 'id');
+  if (!idValido(id)) return;
+  const r = await banco().query<{ categoria: string; titulo: string }>(
+    "update app.anuncio set situacao = 'removido', atualizado_em = now() where id = $1 and situacao <> 'removido' returning categoria, titulo",
+    [id],
+  );
+  await banco().query("update app.denuncia set situacao = 'procedente', resolvida_em = now() where anuncio_id = $1 and conversa_id is null and situacao = 'aberta'", [id]);
+  if (r.rows[0]) {
+    vitrineMudou(id, r.rows[0].categoria);
+    await registrarAcao(admin, 'anuncio_removido', id, { titulo: r.rows[0].titulo, motivo: 'denuncia' });
+  }
+  refresh();
+}
+
+/**
+ * Suspende a conta denunciada: não manda mensagem nem anuncia, e os anúncios dela saem do ar. As denúncias
+ * abertas contra ela fecham como procedentes. Desfazer não traz os anúncios de volta (a pessoa anuncia de novo).
+ */
+export async function suspenderConta(dados: FormData): Promise<void> {
+  const admin = await exigirAdmin();
+  const id = texto(dados, 'id');
+  const suspender = texto(dados, 'suspender') !== 'nao';
+  if (!idValido(id) || id === admin.id) return;
+  if (!suspender) {
+    const r = await banco().query('update app.conta set suspensa_em = null where id = $1 and suspensa_em is not null', [id]);
+    if (r.rowCount) await registrarAcao(admin, 'conta_reativada', id);
+    refresh();
+    return;
+  }
+  const r = await banco().query('update app.conta set suspensa_em = now() where id = $1 and not demo and not admin and suspensa_em is null', [id]);
+  if (!r.rowCount) return;
+  const anuncios = await banco().query<{ id: string; categoria: string }>(
+    "update app.anuncio set situacao = 'removido', atualizado_em = now() where conta_id = $1 and situacao in ('ativo', 'pausado') returning id, categoria",
+    [id],
+  );
+  for (const a of anuncios.rows) vitrineMudou(a.id, a.categoria);
+  await banco().query("update app.denuncia set situacao = 'procedente', resolvida_em = now() where denunciado_id = $1 and situacao = 'aberta'", [id]);
+  await registrarAcao(admin, 'conta_suspensa', id, { anuncios: anuncios.rows.length });
+  refresh();
+}

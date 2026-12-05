@@ -2,6 +2,7 @@
 import { type AnuncioResumo, CATEGORIAS_MAQUINA, MAX_FOTOS_ANUNCIO, type SituacaoAnuncio, UFS_BRASIL } from '@graoraiz/clima';
 import { z } from 'zod';
 import { banco } from '@/lib/contas';
+import { MENSAGEM_OFENSIVA, textoOfensivo } from '@/lib/moderacao';
 
 /**
  * Comissão sobre o valor da venda, em %. Hoje é 0: anunciar e vender pelo Grão Raiz é grátis
@@ -68,6 +69,9 @@ export const esquemaAnuncio = z.object({
     .transform((v) => (v ? v.replace(/\D/g, '') : null))
     .pipe(z.string().regex(/^\d{10,13}$/, 'WhatsApp com DDD, ex.: (54) 99999-0000.').nullable()),
   fotos: z.array(z.uuid()).min(1, 'Coloque pelo menos uma foto.').max(MAX_FOTOS_ANUNCIO, `No máximo ${MAX_FOTOS_ANUNCIO} fotos.`),
+}).superRefine((a, ctx) => {
+  // O anúncio fica público: texto com ofensa não entra (exigência das lojas para conteúdo de usuário).
+  if (textoOfensivo(a.titulo, a.marca, a.modelo, a.descricao)) ctx.addIssue({ code: 'custom', message: MENSAGEM_OFENSIVA, path: ['titulo'] });
 });
 
 export type DadosAnuncio = z.infer<typeof esquemaAnuncio>;

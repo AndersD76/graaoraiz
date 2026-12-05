@@ -24,11 +24,30 @@ export interface MensagemConversa {
   em: string;
 }
 
-/** Conversa aberta: o cabeçalho, as mensagens e até quando a outra pessoa leu (para o "visto"). */
+/**
+ * Conversa aberta: o cabeçalho, as mensagens e até quando a outra pessoa leu (para o "visto").
+ * `bloqueio`: "eu" quando bloqueei a outra pessoa, "outro" quando ela me bloqueou; nos dois casos não sai mensagem.
+ */
 export interface ConversaAberta extends Omit<ConversaResumo, 'ultima' | 'naoLidas'> {
   mensagens: MensagemConversa[];
   outroLeuEm: string;
+  bloqueio: 'eu' | 'outro' | null;
 }
+
+/** Motivos de denúncia de anúncio ou de conversa (a mesma lista no app, no servidor e no banco). */
+export const MOTIVOS_DENUNCIA = [
+  { valor: 'golpe', rotulo: 'Golpe ou fraude' },
+  { valor: 'ofensivo', rotulo: 'Ofensa, assédio ou discriminação' },
+  { valor: 'proibido', rotulo: 'Produto proibido ou ilegal' },
+  { valor: 'enganoso', rotulo: 'Anúncio falso ou enganoso' },
+  { valor: 'spam', rotulo: 'Propaganda ou spam' },
+  { valor: 'outro', rotulo: 'Outro motivo' },
+] as const;
+
+export type MotivoDenuncia = (typeof MOTIVOS_DENUNCIA)[number]['valor'];
+
+/** Detalhe opcional da denúncia, em caracteres. */
+export const MAX_DETALHE_DENUNCIA = 500;
 
 /** Hora da mensagem: "14:05" se for de hoje, senão "23/11 14:05". */
 export function horaMensagem(iso: string, agora: Date = new Date()): string {

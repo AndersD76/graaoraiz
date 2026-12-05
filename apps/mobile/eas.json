@@ -23,7 +23,12 @@
     "production": {
       "autoIncrement": true,
       "android": { "buildType": "app-bundle" },
-      "environment": "production"
+      "environment": "production",
+      "env": {
+        "EXPO_PUBLIC_LIBERAR_PRO": "1",
+        "EXPO_PUBLIC_SERVIDOR_URL": "https://www.appgraoraiz.com.br",
+        "EXPO_PUBLIC_SITE_URL": "https://www.appgraoraiz.com.br"
+      }
     }
   },
   "submit": {

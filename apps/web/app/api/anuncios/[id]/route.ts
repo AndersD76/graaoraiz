@@ -1,6 +1,7 @@
 import type { AnuncioDetalhe } from '@graoraiz/clima';
 import { banco, contaDaRequisicao, erro, json, lerCorpo, preflight } from '@/lib/contas';
 import { esquemaAnuncio, fotosDaConta, idValido, type LinhaAnuncio, resumo } from '@/lib/maquinas';
+import { contaSuspensa, MENSAGEM_SUSPENSA } from '@/lib/moderacao';
 import { primeiraMensagem } from '@/lib/validacao';
 import { vitrineMudou } from '@/lib/vitrine';
 
@@ -48,6 +49,7 @@ export async function PUT(request: Request, { params }: Contexto) {
   try {
     const auth = await contaDaRequisicao(request);
     if ('falha' in auth) return auth.falha;
+    if (await contaSuspensa(auth.conta.id)) return erro(403, MENSAGEM_SUSPENSA);
     if (!(await fotosDaConta(auth.conta.id, a.fotos))) return erro(400, 'Envie as fotos de novo.');
     const r = await banco().query(
       `update app.anuncio set categoria = $3, titulo = $4, marca = $5, modelo = $6, ano = $7, horas = $8, preco = $9,

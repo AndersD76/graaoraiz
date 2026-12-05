@@ -1,4 +1,4 @@
-import type { AnuncioDetalhe, AnuncioResumo, CategoriaMaquina, MeuAnuncio, OrdemAnuncio } from '@graoraiz/clima';
+import type { AnuncioDetalhe, AnuncioResumo, CategoriaMaquina, MeuAnuncio, MotivoDenuncia, OrdemAnuncio } from '@graoraiz/clima';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { useCallback, useEffect, useState } from 'react';
@@ -210,4 +210,11 @@ export async function enviarFoto(foto: ImagePicker.ImagePickerAsset): Promise<st
 export function compartilharAnuncio(anuncio: Pick<AnuncioResumo, 'id' | 'titulo' | 'preco'>, preco: string): Promise<void> {
   const texto = `${anuncio.titulo} por ${preco}, no Grão Raiz: ${linkAnuncio(anuncio.id)}`;
   return Linking.openURL(`https://wa.me/?text=${encodeURIComponent(texto)}`);
+}
+
+// ---------- denúncia ----------
+
+/** Denuncia o anúncio (golpe, ofensa, produto proibido…). O Grão Raiz revisa em até 24 horas. */
+export async function denunciarAnuncio(id: string, motivo: MotivoDenuncia, detalhe: string): Promise<void> {
+  await chamarServidor(`/api/anuncios/${id}/denuncia`, { metodo: 'POST', corpo: { motivo, detalhe: detalhe.trim() || null } });
 }

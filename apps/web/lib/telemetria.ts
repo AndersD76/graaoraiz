@@ -14,6 +14,8 @@ export type NomeEvento =
   | 'listing_created'
   | 'seller_contacted'
   | 'listing_sold'
+  | 'listing_reported'
+  | 'chat_reported'
   | 'feedback_submitted'
   | 'crawler_ai_hit'
   | 'indexnow_sent'

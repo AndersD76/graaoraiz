@@ -159,6 +159,39 @@ create table if not exists app.email_ciclo (
 );
 alter table app.conta add column if not exists dicas_email_desligadas_em timestamptz;
 
+-- Moderação (exigência da App Store e do Google Play para conteúdo de usuário): denúncia de anúncio ou de conversa,
+-- revisada no painel em até 24 horas, e bloqueio entre contas (quem bloqueou não recebe mais mensagem da outra).
+create table if not exists app.denuncia (
+  id             bigserial   primary key,
+  conta_id       uuid        not null references app.conta (id) on delete cascade,
+  anuncio_id     uuid        references app.anuncio (id) on delete cascade,
+  conversa_id    uuid        references app.conversa (id) on delete cascade,
+  denunciado_id  uuid        references app.conta (id) on delete cascade,
+  motivo         text        not null check (motivo in ('golpe', 'ofensivo', 'proibido', 'enganoso', 'spam', 'outro')),
+  detalhe        text        check (char_length(detalhe) <= 500),
+  situacao       text        not null default 'aberta' check (situacao in ('aberta', 'procedente', 'descartada')),
+  criado_em      timestamptz not null default now(),
+  resolvida_em   timestamptz,
+  check (anuncio_id is not null or conversa_id is not null)
+);
+-- Uma denúncia aberta por pessoa e por anúncio (ou conversa): denunciar de novo só troca o motivo.
+create unique index if not exists denuncia_aberta_anuncio on app.denuncia (conta_id, anuncio_id) where conversa_id is null and situacao = 'aberta';
+create unique index if not exists denuncia_aberta_conversa on app.denuncia (conta_id, conversa_id) where conversa_id is not null and situacao = 'aberta';
+create index if not exists denuncia_situacao on app.denuncia (situacao, criado_em);
+
+create table if not exists app.bloqueio (
+  conta_id      uuid        not null references app.conta (id) on delete cascade,
+  bloqueado_id  uuid        not null references app.conta (id) on delete cascade,
+  criado_em     timestamptz not null default now(),
+  primary key (conta_id, bloqueado_id),
+  check (conta_id <> bloqueado_id)
+);
+
+-- Conta suspensa pela moderação: não manda mensagem nem anuncia, e os anúncios dela saem do ar.
+alter table app.conta add column if not exists suspensa_em timestamptz;
+
+comment on table app.denuncia is 'Denúncias de anúncio ou de conversa, revisadas no painel /admin/denuncias.';
+comment on table app.bloqueio is 'Quem bloqueou quem nas conversas dos classificados.';
 comment on table app.conversa is 'Conversas entre comprador e vendedor de um anúncio, pelo app.';
 comment on table app.mensagem is 'Mensagens das conversas dos classificados.';
 comment on table app.inscricao_push is 'Inscrições de push (navegador ou app) para avisar de mensagem nova.';

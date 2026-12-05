@@ -131,6 +131,18 @@ export default function MaquinaScreen() {
       <Aviso tipo="atencao" titulo="Compra segura">
         Veja a máquina funcionando antes de pagar, confira a nota e o documento, e desconfie de preço muito abaixo do mercado. Nunca pague sinal para reservar.
       </Aviso>
+      {anuncio.meu ? null : (
+        <Botao
+          titulo="Denunciar anúncio"
+          tipo="texto"
+          icone="bandeira"
+          compacto
+          aoTocar={() =>
+            conta ? router.push({ pathname: '/denunciar', params: { tipo: 'anuncio', id: anuncio.id } }) : router.push('/entrar')
+          }
+          testID="denunciar-anuncio"
+        />
+      )}
     </>
   );
 

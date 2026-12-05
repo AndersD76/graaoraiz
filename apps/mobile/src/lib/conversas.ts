@@ -1,4 +1,4 @@
-import type { ConversaAberta, ConversaResumo, MensagemConversa } from '@graoraiz/clima';
+import type { ConversaAberta, ConversaResumo, MensagemConversa, MotivoDenuncia } from '@graoraiz/clima';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
@@ -21,6 +21,11 @@ function mensagem(e: unknown, padrao: string): string {
 export async function abrirConversaDoAnuncio(anuncioId: string): Promise<string> {
   const r = await chamarServidor<{ id: string }>(`/api/anuncios/${anuncioId}/conversa`, { metodo: 'POST' });
   return r.id;
+}
+
+/** Denuncia a outra pessoa da conversa (e bloqueia, se pedir). O Grão Raiz revisa em até 24 horas. */
+export async function denunciarConversa(id: string, motivo: MotivoDenuncia, detalhe: string, bloquear: boolean): Promise<void> {
+  await chamarServidor(`/api/conversas/${id}/denuncia`, { metodo: 'POST', corpo: { motivo, detalhe: detalhe.trim() || null, bloquear } });
 }
 
 /**
@@ -128,5 +133,15 @@ export function useConversa(id: string | undefined) {
     [id, juntar],
   );
 
-  return { conversa, erro, carregando: !conversa && !erro, enviar };
+  /** Bloqueia ou desbloqueia a outra pessoa: sem mensagem nos dois sentidos enquanto durar. */
+  const mudarBloqueio = useCallback(
+    async (bloquear: boolean) => {
+      if (!id) return;
+      await chamarServidor(`/api/conversas/${id}/bloqueio`, { metodo: 'POST', corpo: { bloquear } });
+      setConversa((c) => (c ? { ...c, bloqueio: bloquear ? 'eu' : null } : c));
+    },
+    [id],
+  );
+
+  return { conversa, erro, carregando: !conversa && !erro, enviar, mudarBloqueio, recarregar: buscar };
 }

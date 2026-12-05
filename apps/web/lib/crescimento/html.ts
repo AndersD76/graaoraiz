@@ -3,6 +3,7 @@
 import type { Funil, Oportunidade, Parceria } from '@/lib/crescimento/painel';
 import type { Alerta, NumerosSemana } from '@/lib/seo/resumo';
 import type { TarefaDono } from '@/lib/crescimento/tarefas';
+import { SITE_URL } from '@/lib/config';
 
 const n = new Intl.NumberFormat('pt-BR');
 const dataHora = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' });
@@ -27,6 +28,8 @@ export interface DadosPainel {
   semana: { numeros: NumerosSemana; alertas: Alerta[] };
   parcerias: { lista: Parceria[]; porStatus: Record<string, number> };
   textosParados: number;
+  /** Denúncias de anúncio ou conversa esperando revisão (os termos prometem resposta em até 24 horas). */
+  denuncias: number;
   historico: { tipo: string; texto: string; criado_em: Date }[];
 }
 
@@ -51,6 +54,13 @@ export function paginaCrescimento(d: DadosPainel): string {
         )
         .join('\n')
     : '<p class="vazio">Nada esperando por você agora.</p>';
+  const denuncias = d.denuncias
+    ? `<article class="tarefa">
+  <h3>${d.denuncias === 1 ? '1 denúncia espera' : `${n.format(d.denuncias)} denúncias esperam`} revisão <small>(prazo de 24 h)</small></h3>
+  <p>Alguém denunciou um anúncio ou uma conversa no app. Revise e tire do ar, suspenda a conta ou descarte.</p>
+  <p><a href="${esc(`${SITE_URL}/admin/denuncias`)}" target="_blank" rel="noopener">Abrir as denúncias no painel</a></p>
+</article>`
+    : '';
 
   const f = d.funil;
   const visitas = f.visitasSite.reduce((s, v) => s + v.sessoes, 0);
@@ -143,7 +153,8 @@ a { color: var(--marca); } .vazio { color: var(--texto-2); margin: 0; } .grade {
 
 <section id="voce">
 <h2>Precisa de você</h2>
-${tarefas}
+${denuncias}
+${denuncias && !abertas.length ? '' : tarefas}
 </section>
 
 <div class="grade" style="margin-top:16px">
