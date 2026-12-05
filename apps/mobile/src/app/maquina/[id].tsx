@@ -104,9 +104,13 @@ export default function MaquinaScreen() {
         </Cartao>
       ) : semConta ? (
         <Cartao tom="destaque">
-          <T variante="forte">Entre para conversar com o vendedor</T>
-          <T variante="pequeno">Sem conta dá para ver tudo. Para conversar com o vendedor aqui no app, entre ou crie a conta. É grátis.</T>
-          <Botao titulo="Entrar ou criar conta" icone="usuario" aoTocar={() => router.push('/entrar')} testID="entrar-para-chamar" />
+          <T variante="forte">{conta?.demo ? 'A demonstração não conversa com vendedor' : 'Entre para conversar com o vendedor'}</T>
+          <T variante="pequeno">
+            {conta?.demo
+              ? 'Para conversar com o vendedor aqui no app, crie a sua conta. É grátis.'
+              : 'Sem conta dá para ver tudo. Para conversar com o vendedor aqui no app, entre ou crie a conta. É grátis.'}
+          </T>
+          <Botao titulo={conta?.demo ? 'Criar minha conta' : 'Entrar ou criar conta'} icone="usuario" aoTocar={() => router.push('/entrar')} testID="entrar-para-chamar" />
         </Cartao>
       ) : (
         <Botao titulo="Conversar com o vendedor" icone="chat" carregando={chamando} aoTocar={() => void conversar()} testID="conversar-vendedor" />

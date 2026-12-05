@@ -89,6 +89,11 @@ export function decidirPlantio(e: EntradaPlantio): DecisaoPlantio {
     else if (agua < 0.6) add('atencao', `umidade do solo média (${Math.round(agua * 100)}%)`);
   }
 
+  // Chuva de hoje: com chuva forte a plantadeira compacta o solo encharcado e a semente fica exposta à enxurrada.
+  const chuvaHoje = e.dias.find((d) => d.data === e.hoje)?.chuva ?? 0;
+  if (chuvaHoje >= 15) add('ruim', `chuva forte hoje (${formatarMm(chuvaHoje)}): espere o solo escorrer para entrar com a plantadeira`);
+  else if (chuvaHoje >= 5) add('atencao', `chuva hoje (${formatarMm(chuvaHoje)}): confira se o solo não está encharcado para a plantadeira`);
+
   const proximos = e.dias.filter((d) => d.data > e.hoje);
   const chuva7dias = proximos.filter((d) => d.data <= somarDias(e.hoje, 7)).reduce((s, d) => s + d.chuva, 0);
   const seca = maiorSecaPrevista(proximos.filter((d) => d.data <= somarDias(e.hoje, 14)));
@@ -105,14 +110,15 @@ export function decidirPlantio(e: EntradaPlantio): DecisaoPlantio {
   }
 
   const status = motivos.reduce<Status>((s, m) => piorStatus(s, m.status), 'bom');
-  return { status, titulo: tituloPlantio(status, zarc, agua, seca), motivos, agua, chuva7dias, zarc };
+  return { status, titulo: tituloPlantio(status, zarc, agua, seca, chuvaHoje), motivos, agua, chuva7dias, zarc };
 }
 
 /** O título diz o motivo principal: "espere a chuva" com chuva caindo confundiria. */
-function tituloPlantio(status: Status, zarc: SituacaoZarc | null, agua: number | null, seca: number): string {
+function tituloPlantio(status: Status, zarc: SituacaoZarc | null, agua: number | null, seca: number, chuvaHoje: number): string {
   if (status === 'bom') return 'Pode plantar';
   if (status === 'atencao') return 'Plante com cuidado';
   if (zarc && zarc.situacao !== 'aberta') return 'Fora da janela';
+  if (chuvaHoje >= 15) return 'Espere: chuva forte hoje';
   if (seca >= 10) return 'Espere: veranico à vista';
   if (agua !== null && agua < 0.35) return 'Espere o solo umedecer';
   return 'Espere';

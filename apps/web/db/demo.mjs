@@ -1,5 +1,5 @@
 // Cria (ou recria) a conta de demonstração com os dados de db/demo-estado.json:
-// lavouras reais de soja e trigo perto de Passo Fundo, chuvas, aplicações e seguro.
+// duas lavouras reais perto de Passo Fundo (soja plantada e área que espera a soja depois do trigo), chuvas e aplicações.
 // Uso (em apps/web): DATABASE_URL=... node db/demo.mjs
 import { randomBytes, scryptSync } from 'node:crypto';
 import { readFileSync } from 'node:fs';

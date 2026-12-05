@@ -141,7 +141,7 @@ export default function HojeScreen() {
     <Cartao tom="destaque" testID="aviso-demonstracao">
       <T variante="subtitulo">Você está na demonstração</T>
       <T variante="pequeno">
-        Duas lavouras de exemplo perto de Passo Fundo (RS), com o tempo de verdade, chuvas anotadas, aplicações no caderno e uma ocorrência.
+        Duas lavouras de exemplo perto de Passo Fundo (RS), com o tempo e o satélite de verdade: uma com a soja plantada, outra esperando o plantio depois do trigo.
         Mexa à vontade: nada fica salvo.
       </T>
       <Botao

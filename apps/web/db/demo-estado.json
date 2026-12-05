@@ -3,16 +3,16 @@
   "talhoes": [
     {
       "id": "demo-trigo",
-      "nome": "Trigo do Capão",
+      "nome": "Lavoura do Capão",
       "lat": -28.201083,
       "lon": -52.412762,
-      "cultura": "trigo",
-      "dataPlantio": "2026-06-15",
+      "cultura": "soja",
+      "dataPlantio": null,
       "criadoEm": "2026-06-10T11:20:00.000Z",
       "solo": "argiloso",
       "zarc": {
-        "inicio": "2026-06-01",
-        "fim": "2026-07-20"
+        "inicio": "2026-10-01",
+        "fim": "2026-12-31"
       },
       "areaHa": 47.3,
       "contorno": [
@@ -77,11 +77,11 @@
     },
     {
       "id": "demo-soja",
-      "nome": "Soja da Sanga",
+      "nome": "Lavoura da Sanga",
       "lat": -28.200957,
       "lon": -52.421172,
       "cultura": "soja",
-      "dataPlantio": "2026-10-19",
+      "dataPlantio": "2026-11-13",
       "criadoEm": "2026-09-28T12:05:00.000Z",
       "solo": "argiloso",
       "zarc": {
@@ -261,17 +261,37 @@
       "talhaoId": "demo-soja",
       "data": "2026-11-22",
       "mm": 24
+    },
+    {
+      "talhaoId": "demo-soja",
+      "data": "2026-11-24",
+      "mm": 53
+    },
+    {
+      "talhaoId": "demo-soja",
+      "data": "2026-11-27",
+      "mm": 13
+    },
+    {
+      "talhaoId": "demo-soja",
+      "data": "2026-12-01",
+      "mm": 8
+    },
+    {
+      "talhaoId": "demo-soja",
+      "data": "2026-12-02",
+      "mm": 18
     }
   ],
   "eventos": [
     {
-      "id": "demo-ocorrencia-1",
-      "talhaoId": "demo-soja",
-      "data": "2026-11-16",
-      "tipo": "praga",
-      "nota": "Monitoramento com pano de batida: lagartas acima do nível de controle. Aplicar na próxima hora boa.",
+      "id": "demo-colheita-trigo",
+      "talhaoId": "demo-trigo",
+      "data": "2026-10-28",
+      "tipo": "outro",
+      "nota": "Colheita do trigo terminada. A área fica para a soja.",
       "fotos": [],
-      "registradaEm": "2026-11-16T16:40"
+      "registradaEm": "2026-10-28T18:20"
     }
   ],
   "aplicacoes": [
@@ -280,7 +300,7 @@
       "talhaoId": "demo-trigo",
       "quando": "2026-09-02T12:30",
       "tipo": "fungicida",
-      "produto": "Fungicida na floração (giberela)",
+      "produto": "Trigo: fungicida na floração (giberela)",
       "areaHa": 47.3,
       "horasSemChuva": 2,
       "residualDias": 14,
@@ -299,7 +319,7 @@
       "talhaoId": "demo-trigo",
       "quando": "2026-09-16T09:30",
       "tipo": "fungicida",
-      "produto": "Fungicida, segunda aplicação (giberela)",
+      "produto": "Trigo: fungicida, segunda aplicação (giberela)",
       "areaHa": 47.3,
       "horasSemChuva": 2,
       "residualDias": 14,
@@ -314,43 +334,23 @@
       }
     },
     {
-      "id": "demo-aplicacao-1",
+      "id": "demo-aplicacao-soja-1",
       "talhaoId": "demo-soja",
-      "quando": "2026-10-01T09:30",
+      "quando": "2026-09-24T17:30",
       "tipo": "herbicida",
-      "produto": "Dessecação antes do plantio",
+      "produto": "Dessecação da aveia (cobertura)",
       "areaHa": 37.1,
       "horasSemChuva": 4,
       "residualDias": null,
       "condicoes": {
-        "temperatura": 17.5,
-        "umidade": 81,
-        "vento2m": 3.2909847307389546,
-        "rajada2m": 12.415987847787873,
-        "deltaT": 2.253194437112338,
+        "temperatura": 22,
+        "umidade": 57,
+        "vento2m": 5.385247741209198,
+        "rajada2m": 14.809431288325294,
+        "deltaT": 5.602804082399352,
         "status": "bom",
         "motivos": []
       }
-    },
-    {
-      "id": "demo-aplicacao-4",
-      "talhaoId": "demo-soja",
-      "quando": "2026-11-18T10:30",
-      "tipo": "inseticida",
-      "produto": "Inseticida para lagarta",
-      "areaHa": 37.1,
-      "horasSemChuva": 2,
-      "residualDias": 10,
-      "condicoes": {
-        "temperatura": 25.3,
-        "umidade": 65,
-        "vento2m": 3.5153700532893377,
-        "rajada2m": 14.510250858258114,
-        "deltaT": 4.798180827841669,
-        "status": "bom",
-        "motivos": []
-      },
-      "observacao": "Controle das lagartas vistas no monitoramento de 16/11."
     }
   ],
   "seguro": {

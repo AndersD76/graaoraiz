@@ -148,6 +148,18 @@ describe('plantio', () => {
     expect(d.titulo).toBe('Pode plantar');
   });
 
+  it('chuva forte hoje: espere o solo escorrer; chuva moderada: plante com cuidado', () => {
+    const horas = serie('2026-11-04T00:00', 24);
+    const previsao = (hoje: number) => ['2026-11-04', '2026-11-05', '2026-11-06', '2026-11-07', '2026-11-08'].map((d, i) => dia(d, { chuva: i === 0 ? hoje : i % 2 ? 12 : 3, probChuva: 70 }));
+    const forte = decidirPlantio({ horas, dias: previsao(45.7), hoje: '2026-11-04', solo: 'medio', zarc: { inicio: '2026-10-01', fim: '2026-12-31' }, tSoloMinima: null });
+    expect(forte.status).toBe('ruim');
+    expect(forte.titulo).toBe('Espere: chuva forte hoje');
+    expect(forte.motivos.map((m) => m.texto).join(' ')).toMatch(/chuva forte hoje/);
+    const moderada = decidirPlantio({ horas, dias: previsao(7), hoje: '2026-11-04', solo: 'medio', zarc: null, tSoloMinima: null });
+    expect(moderada.status).toBe('atencao');
+    expect(moderada.titulo).toBe('Plante com cuidado');
+  });
+
   it('solo seco com veranico previsto: espere; fora do ZARC: fora da janela', () => {
     const horas = serie('2026-10-22T00:00', 24, () => ({ umidadeSolo: 0.13 }));
     const dias = Array.from({ length: 15 }, (_, i) => dia(somarHoras('2026-10-22T00:00', i * 24).slice(0, 10)));

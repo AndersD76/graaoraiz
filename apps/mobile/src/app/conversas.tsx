@@ -22,9 +22,13 @@ export default function ConversasScreen() {
     return (
       <Tela comAbas={false} cabecalhoNativo>
         <Cartao tom="destaque">
-          <T variante="forte">Entre para conversar</T>
-          <T variante="pequeno">As conversas com vendedores e compradores ficam na sua conta. Criar a conta é grátis.</T>
-          <Botao titulo="Entrar ou criar conta" icone="usuario" aoTocar={() => router.push('/entrar')} />
+          <T variante="forte">{conta?.demo ? 'A demonstração não conversa' : 'Entre para conversar'}</T>
+          <T variante="pequeno">
+            {conta?.demo
+              ? 'Conversar com vendedores e compradores é com a sua própria conta. Criar a conta é grátis.'
+              : 'As conversas com vendedores e compradores ficam na sua conta. Criar a conta é grátis.'}
+          </T>
+          <Botao titulo={conta?.demo ? 'Criar minha conta' : 'Entrar ou criar conta'} icone="usuario" aoTocar={() => router.push('/entrar')} />
         </Cartao>
       </Tela>
     );
