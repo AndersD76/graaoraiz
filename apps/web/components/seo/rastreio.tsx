@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { idDaVisita } from '@/lib/seo/visita-id';
 
 /** Propriedades obrigatórias dos eventos de conteúdo (taxonomia objeto_ação). */
 export interface ContextoPagina {
@@ -8,19 +9,6 @@ export interface ContextoPagina {
   cluster: string;
   consulta_alvo: string;
   isca_id: string | null;
-}
-
-function sessao(): string {
-  try {
-    let s = localStorage.getItem('graoraiz:sessao');
-    if (!s) {
-      s = crypto.randomUUID();
-      localStorage.setItem('graoraiz:sessao', s);
-    }
-    return s;
-  } catch {
-    return 'sem-armazenamento';
-  }
 }
 
 /**
@@ -39,7 +27,7 @@ export function eventoGa4(nome: string, propriedades: Record<string, string | nu
 export function enviarEvento(nome: string, contexto: ContextoPagina, extra: Record<string, string | number | boolean | null> = {}): void {
   if (nome !== 'pagina_vista') eventoGa4(nome, { page_type: contexto.page_type, cluster: contexto.cluster, isca_id: contexto.isca_id, ...extra });
   try {
-    const corpo = JSON.stringify({ nome, sessao: sessao(), pagina: location.pathname.slice(0, 300), propriedades: { ...contexto, ...extra } });
+    const corpo = JSON.stringify({ nome, sessao: idDaVisita(), pagina: location.pathname.slice(0, 300), propriedades: { ...contexto, ...extra } });
     const ok = navigator.sendBeacon?.('/api/eventos', new Blob([corpo], { type: 'application/json' }));
     if (!ok) void fetch('/api/eventos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: corpo, keepalive: true }).catch(() => {});
   } catch {
